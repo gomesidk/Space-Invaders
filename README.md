@@ -46,4 +46,11 @@ O jogo que o nosso grupo vai fazer chama-se "Space Invaders". Ele consiste no jo
     - Nenhum powerup pode ser adequirido
 
 
-### Patterns used:
+## Patterns used:
+
+
+
+
+
+
+## Implementations used and why?
