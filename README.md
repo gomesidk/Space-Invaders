@@ -15,25 +15,34 @@ O jogo que o nosso grupo vai fazer chama-se "Space Invaders". Ele consiste no jo
     - Multiplicador de pontos 
     
 
-### Diferentes niveis de dificuldade
+### Diferentes niveis de dificuldade:
 #### Fácil:
     -3 Vidas
     - cada minuto aparece um boss
-    - astroids sao menos veloses
+    - astroids começam ligeiramente menos veloses
     - astroids aceleram mais tarde no jogo
     - multiplicador de pontos por tempo = 0.5
     - power up de multiplicador de pontos duplica os pontos ganhos enquanto o power up tiver ativo
-    - Todos os power ups estam disponiveis para obter atraves da destruicao de um astroid especial
+    - Todos os power ups estam disponiveis para obter atraves da destruicao de um astroid especial(mesmo com as 3 vidas, se uma vida extra for conseguida atraves de um power up, a nave ganhará 1 vida ficando com 4 no total com um maximo de 5 vidas)
      
 #### Intermedio:
     - 2 Vidas
     - A cada 45 segundos aparece um boss
-    - astroids 
+    - astroids começam a uma velocidade "default"
+    - astroids aceleram no tempo "default"
+    - multiplicador de pontos por tempo = x1
+    - power up de multiplicador de pontos = 1.5 * pontos ganhos enquanto o power up tiver ativo
+    - Todos os power ups estam disponiveis para obter atraves da destruicao de um astroid especial (mesmo com as 2 vidas, se uma vida extra for conseguida atraves de um power up, a nave ganhará 1 vida ficando com 3 no total com um maximo de 3 vidas)
     
     
             
-#### Difícil
+#### Difícil:
+    - 1 Vida
+    - A cada 30 segundos aparece um boss
+    - astroids começa, ligeiramente mais veloses
+    -astroid aceleram mais cedo
+    -multiplicador de pontos por tempo = x2
+    - Nenhum powerup pode ser adequirido
 
 
-
-### Patterns used
+### Patterns used:
