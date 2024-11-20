@@ -48,9 +48,15 @@ O jogo que o nosso grupo vai fazer chama-se "Space Invaders". Ele consiste no jo
 
 ## Patterns used:
     - Features:
-        - Clock : Observer Pattern
-        - Power-ups : Factory Method Pattern
-        - Níveis Dificuldade: Strategy Pattern
+        - Clock : Observer Pattern -> Desvantagens: 1) Dependência implícita entre "Subjects" e "Observers"
+                                                    2) Problemas de Desempenho em sistemas com muitos "Observers"
+
+        - Power-ups : Factory Method Pattern -> Desvantagens: 1) Aumento da complexidade do código
+                                                              2) Dificuldade em lidar com lógico complexa de criação
+
+        - Níveis Dificuldade: Strategy Pattern -> Desvantagens: 1) Aumento do número de Classes
+                                                                2) Dificuldade em garantir a compatibilidade entre estratégias e o contexto
+    
 
 
 
