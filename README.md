@@ -15,17 +15,17 @@ O jogo que o nosso grupo vai fazer chama-se "Space Invaders". Ele consiste no jo
     
 
 ### Diferentes niveis de dificuldade
-        #### Fácil:
-              -3 Vidas
-              - Bosses aparecem menos frequentemente
-              - astroids sao menos veloses
-              -astroids aceleram mais tarde no jogo
-              -multiplicador de pontos = 0.5
-              -Todos os power ups estam disponiveis para obter atraves da destruicao de um astroid especial
+#### Fácil:
+    -3 Vidas
+    - Bosses aparecem menos frequentemente
+    - astroids sao menos veloses
+    -astroids aceleram mais tarde no jogo
+    -multiplicador de pontos = 0.5
+    -Todos os power ups estam disponiveis para obter atraves da destruicao de um astroid especial
      
-        #### Intermedio:
+#### Intermedio:
               - 
-        #### Difícil
+#### Difícil
 
 
 
