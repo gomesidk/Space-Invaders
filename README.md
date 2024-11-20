@@ -11,20 +11,27 @@ O jogo que o nosso grupo vai fazer chama-se "Space Invaders". Ele consiste no jo
 ### Power ups possiveis:
     - Vida extra
     - Tiros multiplos
-    - Escudo protetor, ativo por tempo ou ate algum astroid/ tiro(dos bosses) atingir a nossa nave 
+    - Escudo protetor, ativo por tempo ou ate algum astroid/ tiro(dos bosses) atingir a nossa nave
+    - Multiplicador de pontos 
     
 
 ### Diferentes niveis de dificuldade
 #### Fácil:
     -3 Vidas
-    - Bosses aparecem menos frequentemente
+    - cada minuto aparece um boss
     - astroids sao menos veloses
-    -astroids aceleram mais tarde no jogo
-    -multiplicador de pontos = 0.5
-    -Todos os power ups estam disponiveis para obter atraves da destruicao de um astroid especial
+    - astroids aceleram mais tarde no jogo
+    - multiplicador de pontos por tempo = 0.5
+    - power up de multiplicador de pontos duplica os pontos ganhos enquanto o power up tiver ativo
+    - Todos os power ups estam disponiveis para obter atraves da destruicao de um astroid especial
      
 #### Intermedio:
-              - 
+    - 2 Vidas
+    - A cada 45 segundos aparece um boss
+    - astroids 
+    
+    
+            
 #### Difícil
 
 
