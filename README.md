@@ -47,6 +47,11 @@ O jogo que o nosso grupo vai fazer chama-se "Space Invaders". Ele consiste no jo
 
 
 ## Patterns used:
+    - Features:
+        - Clock : Observer Pattern
+        - Power-ups : Factory Method Pattern
+        - Níveis Dificuldade: Strategy Pattern
+
 
 
 
