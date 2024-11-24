@@ -7,14 +7,17 @@ import com.googlecode.lanterna.input.KeyType;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 public class Space {
     private final Spaceship spaceship;
-
+    private int asteroidSpawnCounter = 0; // Counter to track when to spawn new asteroids
+    private final int asteroidSpawnInterval = 30; // Number of frames between asteroid spawns
     private int width;
     private int height;
 
     private List<Wall> walls;
+    private final List<Asteroids> asteroids;
 
     public Spaceship getSpaceship() {
         return spaceship;
@@ -24,8 +27,9 @@ public class Space {
         this.width = width;
         this.height = height;
 
-        spaceship = new Spaceship(width / 2, height / 2);
+        spaceship = new Spaceship(width / 2, height / 2 + 12);
         this.walls = createWalls();
+        this.asteroids = createAsteroids();
     }
 
 
@@ -46,6 +50,23 @@ public class Space {
         return walls;
     }
 
+    private List<Asteroids> createAsteroids() {
+        Random random = new Random();
+        ArrayList<Asteroids> asteroids = new ArrayList<>();
+        for (int i = 0; i < 20; i++)
+            asteroids.add(new Asteroids(random.nextInt(width - 2) + 1, -random.nextInt(21)));
+        return asteroids;
+    }
+
+    void spawnAsteroids() {
+        // Increment counter and check if it's time to spawn new asteroids
+        asteroidSpawnCounter++;
+        if (asteroidSpawnCounter >= asteroidSpawnInterval) {
+            asteroidSpawnCounter = 0; // Reset counter
+            asteroids.addAll(createAsteroids()); // Add 20 new asteroids to the list
+        }
+    }
+
     public void draw(TextGraphics graphics) {
         graphics.setBackgroundColor(TextColor.Factory.fromString("#01579B"));
         graphics.fillRectangle(new TerminalPosition(0, 0), new TerminalSize(width, height), ' ');
@@ -53,7 +74,7 @@ public class Space {
         spaceship.draw(graphics);
 
         for (Wall wall : walls) wall.draw(graphics);
-
+        for (Asteroids asteroid : asteroids) asteroid.draw(graphics);
 
     }
 
@@ -61,7 +82,21 @@ public class Space {
         if (key.getKeyType() == KeyType.ArrowRight) moveSpaceship(spaceship.moveRight());
         if (key.getKeyType() == KeyType.ArrowLeft) moveSpaceship(spaceship.moveLeft());
 
+    }
 
+    void verifyAsteroidCollisions() {
+        for (Asteroids asteroid : asteroids)
+            if (spaceship.getPosition().equals(asteroid.getPosition())) {
+                System.out.println("You died!");
+                System.exit(0);
+            }
+    }
+
+    void moveAsteroids() {
+        for (Asteroids asteroid : asteroids) {
+            Position asteroidPosition = asteroid.move();
+            asteroid.setPosition(asteroidPosition);
+        }
     }
 
 

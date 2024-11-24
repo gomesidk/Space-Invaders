@@ -4,12 +4,16 @@ import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.TerminalScreen;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import com.googlecode.lanterna.terminal.Terminal;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 
 import java.io.IOException;
 
 public class Game {
     private final TerminalScreen screen;
     private final Space space;
+    private final ScheduledExecutorService gameLoop;
 
     public Game(int width, int heigt) throws IOException {
         Terminal terminal = new DefaultTerminalFactory()
@@ -21,6 +25,7 @@ public class Game {
         screen.doResizeIfNecessary();     // resize screen if necessary
 
         space = new Space(width, heigt);
+        gameLoop = Executors.newSingleThreadScheduledExecutor();
     }
 
     private void draw() throws IOException {
@@ -34,13 +39,31 @@ public class Game {
     }
 
     public void run() throws IOException {
+        // Start the game loop for asteroid movement
+        gameLoop.scheduleAtFixedRate(() -> {
+            try {
+                space.verifyAsteroidCollisions();
+                space.moveAsteroids(); // Move asteroids independently
+                space.spawnAsteroids();
+                space.verifyAsteroidCollisions();
+                draw();                   // Redraw the game
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }, 0, 200, TimeUnit.MILLISECONDS); // Adjust the interval (e.g., 200ms)
         while (true) {
             draw();
             KeyStroke key = screen.readInput();
-            if (key.getKeyType() == KeyType.Character && key.getCharacter() == 'q')
+            if (key.getKeyType() == KeyType.Character && key.getCharacter() == 'q') {
+                gameLoop.shutdownNow();
                 screen.close();
-            if (key.getKeyType() == KeyType.EOF)
                 break;
+            }
+            if (key.getKeyType() == KeyType.EOF) {
+                gameLoop.shutdownNow();
+                screen.close();
+                break;
+            }
             processKey(key);
         }
     }
