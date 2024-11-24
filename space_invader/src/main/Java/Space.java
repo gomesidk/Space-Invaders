@@ -16,6 +16,10 @@ public class Space {
 
     private List<Wall> walls;
 
+    public Spaceship getSpaceship() {
+        return spaceship;
+    }
+
     public Space(int width, int height) {
         this.width = width;
         this.height = height;
