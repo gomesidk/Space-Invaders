@@ -97,6 +97,7 @@ public class Space {
         for (Asteroids asteroid : asteroids)
             if (spaceship.getPosition().equals(asteroid.getPosition())) {
                 System.out.println("You died!");
+                System.out.println("Your score: " + score.toString());
                 System.exit(0);
             }
     }
