@@ -19,6 +19,7 @@ public class Space {
     private List<Wall> walls;
     private final List<Asteroids> asteroids;
     private final List<Bullets> bullets = new ArrayList<>();
+    private final Score score;
 
     public Spaceship getSpaceship() {
         return spaceship;
@@ -31,6 +32,7 @@ public class Space {
         spaceship = new Spaceship(width / 2, height / 2 + 12);
         this.walls = createWalls();
         this.asteroids = createAsteroids();
+        this.score = new Score();
     }
 
 
@@ -81,7 +83,7 @@ public class Space {
         for (Wall wall : walls) wall.draw(graphics);
         for (Asteroids asteroid : asteroids) asteroid.draw(graphics);
         for (Bullets bullet : bullets) bullet.draw(graphics);
-
+        score.draw(graphics, 1, 1);
     }
 
     public void processKey(KeyStroke key) {
@@ -109,6 +111,7 @@ public class Space {
                 if (bullet.getPosition().equals(asteroid.getPosition())) {
                     bullets.remove(i--);
                     asteroids.remove(j--);
+                    score.increment(10);
                     break;
                 }
             }

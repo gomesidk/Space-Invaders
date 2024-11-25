@@ -53,7 +53,7 @@ public class Game {
             } catch (IOException e) {
                 e.printStackTrace();
             }
-        }, 0, 100, TimeUnit.MILLISECONDS); // Adjust the interval (e.g., 200ms)
+        }, 0, 200, TimeUnit.MILLISECONDS); // Adjust the interval (e.g., 200ms)
         while (true) {
             draw();
             KeyStroke key = screen.readInput();
