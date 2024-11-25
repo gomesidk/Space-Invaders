@@ -25,6 +25,23 @@ public class Space {
         return spaceship;
     }
 
+    // Method to get the list of asteroids.
+    public List<Asteroids> getAsteroids() {
+        return asteroids;
+    }
+
+
+    // Method to fire a bullet.
+    public void fireBullet() {
+        Position spaceshipPosition = spaceship.getPosition();
+        bullets.add(new Bullets(spaceshipPosition.getX(), spaceshipPosition.getY() - 1));
+    }
+
+    // Method to get bullets (for testing and other purposes).
+    public List<Bullets> getBullets() {
+        return bullets;
+    }
+
     public Space(int width, int height) {
         this.width = width;
         this.height = height;
