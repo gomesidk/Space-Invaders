@@ -46,11 +46,14 @@ public class Game {
                 space.moveAsteroids(); // Move asteroids independently
                 space.spawnAsteroids();
                 space.verifyAsteroidCollisions();
+                space.verifyBulletCollisions();
+                space.moveBullets();
+                space.verifyBulletCollisions();
                 draw();                   // Redraw the game
             } catch (IOException e) {
                 e.printStackTrace();
             }
-        }, 0, 200, TimeUnit.MILLISECONDS); // Adjust the interval (e.g., 200ms)
+        }, 0, 100, TimeUnit.MILLISECONDS); // Adjust the interval (e.g., 200ms)
         while (true) {
             draw();
             KeyStroke key = screen.readInput();
