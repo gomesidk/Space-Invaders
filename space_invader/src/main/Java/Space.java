@@ -30,6 +30,25 @@ public class Space {
         return asteroids;
     }
 
+    public boolean containsBullet(Bullets bullet) {
+        // Check if the bullet is in the space (e.g., via a list or set)
+        return bullets.contains(bullet);
+    }
+
+    public boolean containsAsteroid(Asteroids asteroid) {
+        // Check if the asteroid is in the space (e.g., via a list or set)
+        return asteroids.contains(asteroid);
+    }
+
+    public boolean checkCollision() {
+        for (Asteroids asteroid : asteroids) {
+            if (spaceship.getPosition().equals(asteroid.getPosition())) {
+                return true; // Collision detected
+            }
+        }
+        return false; // No collision
+    }
+
 
     // Method to fire a bullet.
     public void fireBullet() {
@@ -72,6 +91,10 @@ public class Space {
 
     public void addBullets(Bullets bullet) {
         bullets.add(bullet);
+    }
+
+    public void addAsteroids(Asteroids asteroid) {
+        asteroids.add(asteroid);
     }
 
     private List<Asteroids> createAsteroids() {
