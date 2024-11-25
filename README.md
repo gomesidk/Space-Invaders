@@ -67,7 +67,11 @@ O jogo que o nosso grupo vai fazer chama-se "Space Invaders". Ele consiste no jo
 ## Implementações usadas e o porque de as escolhermos?
 Para o desenvolvimento do jogo Space Invaders em Java, uma combinação de princípios de programação orientada a objetos (OOP), padrões de design e boas práticas de desenvolvimento de jogos é ideal para garantir um código organizado e escalável. Diagramas UML devem ser usados na fase de planejamento para visualizar as relações entre as classes, como Player, Alien, Bullet e Game, garantindo que o design seja claro. Conceitos de OOP, como herança e polimorfismo, permitem a gestão eficiente de comportamentos compartilhados entre os objetos do jogo, enquanto a encapsulação garante que o estado interno de cada objeto seja protegido. O padrão Singleton é útil para a classe Game, garantindo que haja apenas uma instância do jogo, e o padrão Factory pode ser usado para criar diferentes tipos de aliens. Um loop de jogo com programação orientada a eventos facilitará a atualização em tempo real do jogo e o tratamento de entradas do usuário, enquanto a detecção de colisões será essencial para determinar as interações entre objetos, como tiros e aliens. Usar Javadoc para documentação vai melhorar a legibilidade e manutenção do código. Para renderização e animação, Java Swing ou JavaFX são ferramentas adequadas para gerenciar gráficos. Implementar testes unitários para a lógica do jogo, como detecção de colisões e movimento, garantirá que as funcionalidades principais funcionem corretamente. Essa combinação de abordagens garante uma arquitetura de jogo limpa, eficiente e fácil de expandir no futuro.
 
+## Mockups
 
 
+![space_invader_menu_mockup](https://github.com/user-attachments/assets/2f3bf7b0-c014-4cc0-be36-5c61e80a82f8)
 
  
+![Captura de ecrã 2024-11-25 040258](https://github.com/user-attachments/assets/bd106132-96ca-4fde-849f-5367752312a7)
+
