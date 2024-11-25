@@ -18,6 +18,7 @@ public class Space {
 
     private List<Wall> walls;
     private final List<Asteroids> asteroids;
+    private final List<Bullets> bullets = new ArrayList<>();
 
     public Spaceship getSpaceship() {
         return spaceship;
@@ -50,6 +51,10 @@ public class Space {
         return walls;
     }
 
+    public void addBullets(Bullets bullet) {
+        bullets.add(bullet);
+    }
+
     private List<Asteroids> createAsteroids() {
         Random random = new Random();
         ArrayList<Asteroids> asteroids = new ArrayList<>();
@@ -75,12 +80,14 @@ public class Space {
 
         for (Wall wall : walls) wall.draw(graphics);
         for (Asteroids asteroid : asteroids) asteroid.draw(graphics);
+        for (Bullets bullet : bullets) bullet.draw(graphics);
 
     }
 
     public void processKey(KeyStroke key) {
         if (key.getKeyType() == KeyType.ArrowRight) moveSpaceship(spaceship.moveRight());
         if (key.getKeyType() == KeyType.ArrowLeft) moveSpaceship(spaceship.moveLeft());
+        if (key.getKeyType() == KeyType.Character && key.getCharacter() == ' ') addBullets(new Bullets(spaceship.getPosition().getX(), spaceship.getPosition().getY() - 1));
 
     }
 
@@ -92,6 +99,23 @@ public class Space {
             }
     }
 
+    void verifyBulletCollisions() {
+        for (int i = 0; i < bullets.size(); i++) {
+            Bullets bullet = bullets.get(i);
+
+            for (int j = 0; j < asteroids.size(); j++) {
+                Asteroids asteroid = asteroids.get(j);
+
+                if (bullet.getPosition().equals(asteroid.getPosition())) {
+                    bullets.remove(i--);
+                    asteroids.remove(j--);
+                    break;
+                }
+            }
+        }
+    }
+
+
     void moveAsteroids() {
         for (Asteroids asteroid : asteroids) {
             Position asteroidPosition = asteroid.move();
@@ -99,7 +123,19 @@ public class Space {
         }
     }
 
+    void moveBullets() {
+        for (int i = 0; i < bullets.size(); i++) {
+            Bullets bullet = bullets.get(i);
+            Position newPosition = bullet.moveUp();
 
+            // Remove bullet if it goes off-screen
+            if (newPosition.getY() < 0) {
+                bullets.remove(i--);
+            } else {
+                bullet.setPosition(newPosition);
+            }
+        }
+    }
 
 
     public void moveSpaceship(Position position) {
