@@ -21,4 +21,9 @@ public class Score {
         graphics.setForegroundColor(TextColor.Factory.fromString("#FFFFFF"));
         graphics.putString(new TerminalPosition(x, y), "Score: " + score);
     }
+
+    @Override
+    public String toString() {
+        return String.valueOf(score); // Ensures the value is returned as a string
+    }
 }
