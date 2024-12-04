@@ -10,7 +10,7 @@ public class Asteroids extends Element {
 
     @Override
     public void draw(TextGraphics graphics) {
-        graphics.setBackgroundColor(TextColor.Factory.fromString("#01579B"));
+        graphics.setBackgroundColor(TextColor.Factory.fromString("#301934  "));
         graphics.setForegroundColor(TextColor.Factory.fromString("#FF3333"));
         graphics.putString(new TerminalPosition(position.getX(), position.getY()), "M");
     }
