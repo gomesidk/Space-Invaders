@@ -63,6 +63,7 @@ O jogo que o nosso grupo vai fazer chama-se "Space Invaders". Ele consiste no jo
 ![Captura de ecrã 2024-11-25 040258](https://github.com/user-attachments/assets/bd106132-96ca-4fde-849f-5367752312a7)
 
 ## UML
-Por favor abrir com o draw.io
 
-https://drive.google.com/file/d/1LEke5UG6oC-gtU3c5pZQKvpV9cl9EcI5/view?usp=sharing
+[space_invader_UML.drawio.pdf](https://github.com/user-attachments/files/18005603/space_invader_UML.drawio.pdf)
+
+
