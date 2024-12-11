@@ -1,8 +1,8 @@
-package com.aor.hero.viewer.game;
+package com.Space_Invader.Viewer.Game;
 
-import com.aor.hero.gui.GUI;
-import com.aor.hero.model.game.elements.Element;
+import com.Space_Invader.Gui.Gui;
+import com.Space_Invader.Model.Game.Elements.Element;
 
 public interface ElementViewer<T extends Element> {
-    void draw(T element, GUI gui);
+    void draw(T element, Gui gui);
 }

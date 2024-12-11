@@ -1,9 +1,9 @@
 package com.Space_Invader.Viewer.Menu;
 
-import com.aor.hero.gui.GUI;
-import com.aor.hero.model.Position;
-import com.aor.hero.model.menu.Menu;
-import com.aor.hero.viewer.Viewer;
+import com.Space_Invader.Gui.Gui;
+import com.Space_Invader.Model.Position;
+import com.Space_Invader.Model.Menu.Menu;
+import com.Space_Invader.Viewer.Viewer;
 
 public class MenuViewer extends Viewer<Menu> {
     public MenuViewer(Menu menu) {
@@ -11,7 +11,7 @@ public class MenuViewer extends Viewer<Menu> {
     }
 
     @Override
-    public void drawElements(GUI gui) {
+    public void drawElements(Gui gui) {
         gui.drawText(new Position(5, 5), "Menu", "#FFFFFF");
 
         for (int i = 0; i < getModel().getNumberEntries(); i++)

@@ -1,6 +1,6 @@
 package com.Space_Invader.Viewer;
 
-import com.Space_Invader.gui.GUI;
+import com.Space_Invader.Gui.Gui;
 
 import java.io.IOException;
 
@@ -15,11 +15,11 @@ public abstract class Viewer<T> {
         return model;
     }
 
-    public void draw(GUI gui) throws IOException {
+    public void draw(Gui gui) throws IOException {
         gui.clear();
         drawElements(gui);
         gui.refresh();
     }
 
-    protected abstract void drawElements(GUI gui);
+    protected abstract void drawElements(Gui gui);
 }

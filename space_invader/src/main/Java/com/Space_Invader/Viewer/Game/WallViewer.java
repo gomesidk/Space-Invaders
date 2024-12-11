@@ -1,11 +1,11 @@
-package com.aor.hero.viewer.game;
+package com.Space_Invader.Viewer.Game;
 
-import com.aor.hero.gui.GUI;
-import com.aor.hero.model.game.elements.Wall;
+import com.Space_Invader.Gui.Gui;
+import com.Space_Invader.Model.Game.Elements.Wall;
 
-public class WallViewer implements com.aor.hero.viewer.game.ElementViewer<Wall> {
+public class WallViewer implements ElementViewer<Wall> {
     @Override
-    public void draw(Wall wall, GUI gui) {
+    public void draw(Wall wall, Gui gui) {
         gui.drawWall(wall.getPosition());
     }
 }

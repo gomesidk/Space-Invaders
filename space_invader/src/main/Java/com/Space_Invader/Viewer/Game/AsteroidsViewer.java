@@ -1,11 +1,11 @@
-package com.aor.hero.viewer.game;
+package com.Space_Invader.Viewer.Game;
 
-import com.aor.hero.gui.GUI;
-import com.aor.hero.model.game.elements.Monster;
+import com.Space_Invader.Gui.Gui;
+import com.Space_Invader.Model.Game.Elements.Asteroid;
 
-public class MonsterViewer implements ElementViewer<Monster> {
+public class AsteroidsViewer implements ElementViewer<Asteroid> {
     @Override
-    public void draw(Monster monster, GUI gui) {
-        gui.drawMonster(monster.getPosition());
+    public void draw(Asteroid asteroid, Gui gui) {
+        gui.drawAsteroid(asteroid.getPosition());
     }
 }

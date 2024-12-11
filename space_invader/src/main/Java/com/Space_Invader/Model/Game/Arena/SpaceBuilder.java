@@ -1,0 +1,29 @@
+package com.Space_Invader.Model.Game.Arena;
+
+import com.Space_Invader.Model.Game.Elements.Spaceship;
+import com.Space_Invader.Model.Game.Elements.Asteroid;
+import com.Space_Invader.Model.Game.Elements.Wall;
+
+import java.util.List;
+
+public abstract class SpaceBuilder {
+    public Space createSpace() {
+        Space space = new Space(getWidth(), getHeight());
+
+        space.setSpaceship(createSpaceship());
+        space.setAsteroids(createAsteroids());
+        space.setWalls(createWalls());
+
+        return space;
+    }
+
+    protected abstract int getWidth();
+
+    protected abstract int getHeight();
+
+    protected abstract List<Wall> createWalls();
+
+    protected abstract List<Asteroid> createAsteroids();
+
+    protected abstract Spaceship createSpaceship();
+}

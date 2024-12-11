@@ -1,23 +1,23 @@
-package com.aor.hero.states;
+package com.Space_Invader.States;
 
-import com.aor.hero.controller.Controller;
-import com.aor.hero.controller.game.ArenaController;
-import com.aor.hero.model.game.arena.Arena;
-import com.aor.hero.viewer.Viewer;
-import com.aor.hero.viewer.game.GameViewer;
+import com.Space_Invader.Controller.Controller;
+import com.Space_Invader.Controller.Game.SpaceController;
+import com.Space_Invader.Model.Game.Arena.Space;
+import com.Space_Invader.Viewer.Viewer;
+import com.Space_Invader.Viewer.Game.GameViewer;
 
-public class GameState extends State<Arena> {
-    public GameState(Arena arena) {
-        super(arena);
+public class GameState extends State<Space> {
+    public GameState(Space space) {
+        super(space);
     }
 
     @Override
-    protected Viewer<Arena> getViewer() {
+    protected Viewer<Space> getViewer() {
         return new GameViewer(getModel());
     }
 
     @Override
-    protected Controller<Arena> getController() {
-        return new ArenaController(getModel());
+    protected Controller<Space> getController() {
+        return new SpaceController(getModel());
     }
 }

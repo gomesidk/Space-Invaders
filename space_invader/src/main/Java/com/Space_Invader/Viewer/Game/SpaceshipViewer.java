@@ -1,11 +1,11 @@
-package com.aor.hero.viewer.game;
+package com.Space_Invader.Viewer.Game;
 
-import com.aor.hero.gui.GUI;
-import com.aor.hero.model.game.elements.Hero;
+import com.Space_Invader.Gui.Gui;
+import com.Space_Invader.Model.Game.Elements.Spaceship;
 
-public class HeroViewer implements ElementViewer<Hero> {
+public class SpaceshipViewer implements ElementViewer<Spaceship> {
     @Override
-    public void draw(Hero hero, GUI gui) {
-        gui.drawHero(hero.getPosition());
+    public void draw(Spaceship spaceship, Gui gui) {
+        gui.drawSpaceship(spaceship.getPosition());
     }
 }

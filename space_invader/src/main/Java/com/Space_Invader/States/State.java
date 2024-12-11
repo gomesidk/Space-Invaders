@@ -1,9 +1,9 @@
-package com.aor.hero.states;
+package com.Space_Invader.States;
 
-import com.aor.hero.Game;
-import com.aor.hero.controller.Controller;
-import com.aor.hero.gui.GUI;
-import com.aor.hero.viewer.Viewer;
+import com.Space_Invader.Game;
+import com.Space_Invader.Controller.Controller;
+import com.Space_Invader.Gui.Gui;
+import com.Space_Invader.Viewer.Viewer;
 
 import java.io.IOException;
 
@@ -26,8 +26,8 @@ public abstract class State<T> {
         return model;
     }
 
-    public void step(Game game, GUI gui, long time) throws IOException {
-        GUI.ACTION action = gui.getNextAction();
+    public void step(Game game, Gui gui, long time) throws IOException {
+        Gui.ACTION action = gui.getNextAction();
         controller.step(game, action, time);
         viewer.draw(gui);
     }

@@ -1,4 +1,18 @@
 package com.Space_Invader.Model.Game.Elements;
 
-public class Spaceship {
+public class Spaceship extends Element {
+    private int energy;
+
+    public Spaceship(int x, int y) {
+        super(x, y);
+        this.energy = 10;
+    }
+
+    public void decreaseEnergy() {
+        this.energy--;
+    }
+
+    public int getEnergy() {
+        return energy;
+    }
 }
