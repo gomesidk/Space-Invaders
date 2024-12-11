@@ -13,6 +13,8 @@ public interface Gui {
 
     void drawAsteroid(Position position);
 
+    void drawBullet(Position position);
+
     void drawText(Position position, String text, String color);
 
     void clear();

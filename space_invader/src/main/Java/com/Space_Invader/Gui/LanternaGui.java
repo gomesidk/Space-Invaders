@@ -97,6 +97,11 @@ public class LanternaGui implements Gui {
     }
 
     @Override
+    public void drawBullet(Position position) {
+        drawCharacter(position.getX(), position.getY(), '@', "#CC0000");
+    }
+
+    @Override
     public void drawText(Position position, String text, String color) {
         TextGraphics tg = screen.newTextGraphics();
         tg.setForegroundColor(TextColor.Factory.fromString(color));

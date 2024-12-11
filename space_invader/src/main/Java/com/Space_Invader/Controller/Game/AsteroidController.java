@@ -20,7 +20,7 @@ public class AsteroidController extends GameController {
     public void step(Game game, Gui.ACTION action, long time) throws IOException {
         if (time - lastMovement > 500) {
             for (Asteroid asteroid : getModel().getAsteroids())
-                moveAsteroid(asteroid, asteroid.getPosition().getRandomNeighbour());
+                moveAsteroid(asteroid, asteroid.getPosition().getDown());
             this.lastMovement = time;
         }
     }

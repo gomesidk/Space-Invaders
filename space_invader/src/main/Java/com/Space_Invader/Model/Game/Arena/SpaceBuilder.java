@@ -1,5 +1,6 @@
 package com.Space_Invader.Model.Game.Arena;
 
+import com.Space_Invader.Model.Game.Elements.Bullet;
 import com.Space_Invader.Model.Game.Elements.Spaceship;
 import com.Space_Invader.Model.Game.Elements.Asteroid;
 import com.Space_Invader.Model.Game.Elements.Wall;
@@ -12,6 +13,7 @@ public abstract class SpaceBuilder {
 
         space.setSpaceship(createSpaceship());
         space.setAsteroids(createAsteroids());
+        space.setBullets(createBullets());
         space.setWalls(createWalls());
 
         return space;
@@ -24,6 +26,8 @@ public abstract class SpaceBuilder {
     protected abstract List<Wall> createWalls();
 
     protected abstract List<Asteroid> createAsteroids();
+
+    protected abstract List<Bullet> createBullets();
 
     protected abstract Spaceship createSpaceship();
 }

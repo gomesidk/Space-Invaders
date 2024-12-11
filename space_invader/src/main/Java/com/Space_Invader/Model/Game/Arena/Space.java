@@ -1,5 +1,6 @@
 package com.Space_Invader.Model.Game.Arena;
 
+import com.Space_Invader.Model.Game.Elements.Bullet;
 import com.Space_Invader.Model.Position;
 import com.Space_Invader.Model.Game.Elements.Spaceship;
 import com.Space_Invader.Model.Game.Elements.Asteroid;
@@ -14,6 +15,7 @@ public class Space {
     private Spaceship spaceship;
 
     private List<Asteroid> asteroids;
+    private List<Bullet> bullets;
     private List<Wall> walls;
 
     public Space(int width, int height) {
@@ -45,6 +47,14 @@ public class Space {
         this.asteroids = asteroids;
     }
 
+    public List<Bullet> getBullets() {
+        return bullets;
+    }
+
+    public void setBullets(List<Bullet> bullets) {
+        this.bullets = bullets;
+    }
+
     public List<Wall> getWalls() {
         return walls;
     }
@@ -63,6 +73,13 @@ public class Space {
     public boolean isAsteroid(Position position) {
         for (Asteroid asteroid : asteroids)
             if (asteroid.getPosition().equals(position))
+                return true;
+        return false;
+    }
+
+    public boolean isBullet(Position position) {
+        for (Bullet bullet : bullets)
+            if (bullet.getPosition().equals(position))
                 return true;
         return false;
     }

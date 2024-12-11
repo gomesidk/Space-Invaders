@@ -11,12 +11,15 @@ import java.io.IOException;
 public class SpaceController extends GameController {
     private final SpaceshipController spaceshipController;
     private final AsteroidController asteroidController;
+    private final BulletController bulletController;
+
 
     public SpaceController(Space space) {
         super(space);
 
         this.spaceshipController = new SpaceshipController(space);
         this.asteroidController = new AsteroidController(space);
+        this.bulletController = new BulletController(space);
     }
 
     public void step(Game game, Gui.ACTION action, long time) throws IOException {
@@ -25,6 +28,7 @@ public class SpaceController extends GameController {
         else {
             spaceshipController.step(game, action, time);
             asteroidController.step(game, action, time);
+            bulletController.step(game, action, time);
         }
     }
 }

@@ -1,5 +1,6 @@
 package com.Space_Invader.Model.Game.Arena;
 
+import com.Space_Invader.Model.Game.Elements.Bullet;
 import com.Space_Invader.Model.Game.Elements.Spaceship;
 import com.Space_Invader.Model.Game.Elements.Asteroid;
 import com.Space_Invader.Model.Game.Elements.Wall;
@@ -68,6 +69,19 @@ public class LoaderSpaceBuilder extends SpaceBuilder {
         }
 
         return asteroids;
+    }
+
+    @Override
+    protected List<Bullet> createBullets() {
+        List<Bullet> bullets = new ArrayList<>();
+
+        for (int y = 0; y < lines.size(); y++) {
+            String line = lines.get(y);
+            for (int x = 0; x < line.length(); x++)
+                if (line.charAt(x) == '|') bullets.add(new Bullet(x, y));
+        }
+
+        return bullets;
     }
 
     @Override
