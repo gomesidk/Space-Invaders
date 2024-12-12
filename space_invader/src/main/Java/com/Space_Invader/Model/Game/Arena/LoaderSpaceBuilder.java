@@ -11,48 +11,48 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 public class LoaderSpaceBuilder extends SpaceBuilder {
-    private final int level;
-    private final List<String> lines;
+    private final int width;
+    private final int height;
+    private final int score;
+    private final Random random;
 
-    public LoaderSpaceBuilder(int level) throws IOException {
-        this.level = level;
-
-        URL resource = LoaderSpaceBuilder.class.getResource("/levels/level" + level + ".lvl");
-        BufferedReader br = new BufferedReader(new FileReader(resource.getFile()));
-
-        lines = readLines(br);
+    public LoaderSpaceBuilder(int width, int height) {
+        this.width = width;
+        this.height = height;
+        this.random = new Random();
+        this.score = 0;
     }
 
-    private List<String> readLines(BufferedReader br) throws IOException {
-        List<String> lines = new ArrayList<>();
-        for (String line; (line = br.readLine()) != null; )
-            lines.add(line);
-        return lines;
-    }
+
 
     @Override
     protected int getWidth() {
-        int width = 0;
-        for (String line : lines)
-            width = Math.max(width, line.length());
         return width;
     }
 
     @Override
     protected int getHeight() {
-        return lines.size();
+        return height;
     }
+
+    @Override
+    protected int getScore() { return score; }
 
     @Override
     protected List<Wall> createWalls() {
         List<Wall> walls = new ArrayList<>();
 
-        for (int y = 0; y < lines.size(); y++) {
-            String line = lines.get(y);
-            for (int x = 0; x < line.length(); x++)
-                if (line.charAt(x) == '#') walls.add(new Wall(x, y));
+        // Create walls around the edges of the arena
+        for (int x = 0; x < width; x++) {
+            walls.add(new Wall(x, 0)); // Top wall
+            walls.add(new Wall(x, height - 1)); // Bottom wall
+        }
+        for (int y = 0; y < height; y++) {
+            walls.add(new Wall(0, y)); // Left wall
+            walls.add(new Wall(width - 1, y)); // Right wall
         }
 
         return walls;
@@ -60,37 +60,23 @@ public class LoaderSpaceBuilder extends SpaceBuilder {
 
     @Override
     protected List<Asteroid> createAsteroids() {
-        List<Asteroid> asteroids = new ArrayList<>();
-
-        for (int y = 0; y < lines.size(); y++) {
-            String line = lines.get(y);
-            for (int x = 0; x < line.length(); x++)
-                if (line.charAt(x) == 'M') asteroids.add(new Asteroid(x, y));
-        }
-
-        return asteroids;
+        // Start with an empty list; asteroids will be added dynamically
+        return new ArrayList<>();
     }
+
 
     @Override
     protected List<Bullet> createBullets() {
-        List<Bullet> bullets = new ArrayList<>();
-
-        for (int y = 0; y < lines.size(); y++) {
-            String line = lines.get(y);
-            for (int x = 0; x < line.length(); x++)
-                if (line.charAt(x) == '|') bullets.add(new Bullet(x, y));
-        }
-
-        return bullets;
+        return new ArrayList<>();
     }
 
     @Override
     protected Spaceship createSpaceship() {
-        for (int y = 0; y < lines.size(); y++) {
-            String line = lines.get(y);
-            for (int x = 0; x < line.length(); x++)
-                if (line.charAt(x) == 'A') return new Spaceship(x, y);
-        }
-        return null;
+        return new Spaceship(width / 2, height - 2);
+    }
+
+
+    public Random getRandom() {
+        return random;
     }
 }

@@ -11,6 +11,7 @@ import java.util.List;
 public class Space {
     private final int width;
     private final int height;
+    private int score;
 
     private Spaceship spaceship;
 
@@ -18,9 +19,14 @@ public class Space {
     private List<Bullet> bullets;
     private List<Wall> walls;
 
-    public Space(int width, int height) {
+    public Space(int width, int height, int score) {
         this.width = width;
         this.height = height;
+        this.score = score;
+    }
+
+    public int getScore() {
+        return score;
     }
 
     public int getWidth() {
@@ -83,4 +89,14 @@ public class Space {
                 return true;
         return false;
     }
+
+    public void increaseScore(int points) {
+        this.score += points;
+    }
+
+    public void removeAsteroid(Asteroid asteroid) {
+        asteroids.remove(asteroid);
+        increaseScore(100);
+    }
+
 }

@@ -9,7 +9,7 @@ import java.util.List;
 
 public abstract class SpaceBuilder {
     public Space createSpace() {
-        Space space = new Space(getWidth(), getHeight());
+        Space space = new Space(getWidth(), getHeight(), getScore());
 
         space.setSpaceship(createSpaceship());
         space.setAsteroids(createAsteroids());
@@ -22,6 +22,9 @@ public abstract class SpaceBuilder {
     protected abstract int getWidth();
 
     protected abstract int getHeight();
+
+    protected abstract int getScore();
+
 
     protected abstract List<Wall> createWalls();
 

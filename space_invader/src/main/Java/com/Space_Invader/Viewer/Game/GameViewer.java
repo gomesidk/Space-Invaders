@@ -18,8 +18,10 @@ public class GameViewer extends Viewer<Space> {
         drawElements(gui, getModel().getWalls(), new WallViewer());
         drawElements(gui, getModel().getAsteroids(), new AsteroidsViewer());
         drawElement(gui, getModel().getSpaceship(), new SpaceshipViewer());
+        drawElements(gui, getModel().getBullets(), new BulletViewer());
 
-        gui.drawText(new Position(0, 0), "Energy: " + getModel().getSpaceship().getEnergy(), "#FFD700");
+
+        gui.drawText(new Position(0, 0), "Lives: " + getModel().getSpaceship().getLifes(), "#FFD700");
     }
 
     private <T extends Element> void drawElements(Gui gui, List<T> elements, ElementViewer<T> viewer) {

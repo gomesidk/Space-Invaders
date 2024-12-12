@@ -23,7 +23,7 @@ public class SpaceController extends GameController {
     }
 
     public void step(Game game, Gui.ACTION action, long time) throws IOException {
-        if (action == Gui.ACTION.QUIT || getModel().getSpaceship().getEnergy() == 0)
+        if (action == Gui.ACTION.QUIT || getModel().getSpaceship().getLifes() == 0)
             game.setState(new MenuState(new Menu()));
         else {
             spaceshipController.step(game, action, time);

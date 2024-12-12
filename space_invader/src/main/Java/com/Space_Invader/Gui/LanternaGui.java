@@ -83,7 +83,7 @@ public class LanternaGui implements Gui {
 
     @Override
     public void drawSpaceship(Position position) {
-        drawCharacter(position.getX(), position.getY(), 'H', "#FFD700");
+        drawCharacter(position.getX(), position.getY(), 'A', "#FFD700");
     }
 
     @Override
@@ -93,12 +93,12 @@ public class LanternaGui implements Gui {
 
     @Override
     public void drawAsteroid(Position position) {
-        drawCharacter(position.getX(), position.getY(), '@', "#CC0000");
+        drawCharacter(position.getX(), position.getY(), 'M', "#CC0000");
     }
 
     @Override
     public void drawBullet(Position position) {
-        drawCharacter(position.getX(), position.getY(), '@', "#CC0000");
+        drawCharacter(position.getX(), position.getY(), '|', "#CC0000");
     }
 
     @Override
