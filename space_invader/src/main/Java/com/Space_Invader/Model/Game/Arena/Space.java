@@ -22,7 +22,6 @@ public class Space {
     public Space(int width, int height, int score) {
         this.width = width;
         this.height = height;
-        this.score = score;
     }
 
     public int getScore() {
@@ -90,13 +89,9 @@ public class Space {
         return false;
     }
 
-    public void increaseScore(int points) {
-        this.score += points;
-    }
 
     public void removeAsteroid(Asteroid asteroid) {
         asteroids.remove(asteroid);
-        increaseScore(100);
     }
 
 }

@@ -16,7 +16,6 @@ public class SpaceController extends GameController {
 
     public SpaceController(Space space) {
         super(space);
-
         this.spaceshipController = new SpaceshipController(space);
         this.asteroidController = new AsteroidController(space);
         this.bulletController = new BulletController(space);

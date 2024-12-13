@@ -35,10 +35,12 @@ public class BulletController extends GameController {
             for (Asteroid asteroid : getModel().getAsteroids()) {
                 if (asteroid.getPosition().equals(position)) {
                     getModel().removeAsteroid(asteroid);
+                    getModel().getSpaceship().increaseScore();
                     break;
                 }
             }
         }
+
     }
 
 

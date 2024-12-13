@@ -26,7 +26,7 @@ public class AsteroidController extends GameController {
 
         int numberOfAsteroidsToSpawn = 5; // Spawn 5 asteroids at a time
         for (int i = 0; i < numberOfAsteroidsToSpawn; i++) {
-            int x = random.nextInt(getModel().getWidth()); // Random horizontal position
+            int x = random.nextInt(getModel().getWidth() - 1); // Random horizontal position
             int y = 0; // Top of the map (y = 0)
             asteroids.add(new Asteroid(x, y));
         }

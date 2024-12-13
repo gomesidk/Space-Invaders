@@ -2,6 +2,7 @@ package com.Space_Invader.Controller.Game;
 
 import com.Space_Invader.Game;
 import com.Space_Invader.Gui.Gui;
+import com.Space_Invader.Model.Game.Elements.Asteroid;
 import com.Space_Invader.Model.Game.Elements.Bullet;
 import com.Space_Invader.Model.Position;
 import com.Space_Invader.Model.Game.Arena.Space;
@@ -24,7 +25,12 @@ public class SpaceshipController extends GameController {
     private void moveSpaceship(Position position) {
         if (getModel().isEmpty(position)) {
             getModel().getSpaceship().setPosition(position);
-            if (getModel().isAsteroid(position)) getModel().getSpaceship().decreaseLifes();
+            for (Asteroid asteroid : getModel().getAsteroids()) {
+                if (asteroid.getPosition().equals(position)) {
+                    getModel().getSpaceship().decreaseLifes();
+                    break;
+                }
+            }
         }
     }
 

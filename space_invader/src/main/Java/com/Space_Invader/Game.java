@@ -13,12 +13,12 @@ public class Game {
     private final LanternaGui gui;
     private State state;
 
-    public Game() throws FontFormatException, IOException, URISyntaxException {
-        this.gui = new LanternaGui(20, 20);
+    public Game() throws IOException {
+        this.gui = new LanternaGui(60, 60);
         this.state = new MenuState(new Menu());
     }
 
-    public static void main(String[] args) throws IOException, FontFormatException, URISyntaxException {
+    public static void main(String[] args) throws IOException {
         new Game().start();
     }
 

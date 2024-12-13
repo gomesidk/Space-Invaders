@@ -22,6 +22,8 @@ public class GameViewer extends Viewer<Space> {
 
 
         gui.drawText(new Position(0, 0), "Lives: " + getModel().getSpaceship().getLifes(), "#FFD700");
+        gui.drawText(new Position(25, 0), "Score: " + getModel().getSpaceship().getScore(), "#FFD700");
+
     }
 
     private <T extends Element> void drawElements(Gui gui, List<T> elements, ElementViewer<T> viewer) {
