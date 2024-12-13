@@ -45,4 +45,17 @@ public class player_enemy_collision_test {
         // Assert: Verify that the collision is detected.
         assertTrue(collisionOccurred, "Collision should have been detected with the spaceship.");
     }
+    @Test
+    public void testGameOverCondition() {
+        Space space = new Space(20, 20);
+        Spaceship spaceship = space.getSpaceship();
+
+        // Place an asteroid at the spaceship's position
+        Asteroids asteroid = new Asteroids(spaceship.getPosition().getX(), spaceship.getPosition().getY());
+        space.addAsteroids(asteroid);
+
+        // Check collision
+        assertTrue(space.checkCollision());
+    }
+
 }

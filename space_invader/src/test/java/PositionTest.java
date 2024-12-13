@@ -3,7 +3,26 @@ import com.googlecode.lanterna.input.KeyType;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
+
 class PositionTest {
+    @Test
+    public void testEquals() {
+        Position pos1 = new Position(5, 10);
+        Position pos2 = new Position(5, 10);
+        Position pos3 = new Position(6, 10);
+
+        assertEquals(pos1, pos2); // Should be true
+        assertNotEquals(pos1, pos3); // Should be false
+    }
+    @Test
+    public void testSettersAndGetters() {
+        Position pos = new Position(0, 0);
+        pos.setX(10);
+        pos.setY(20);
+
+        assertEquals(10, pos.getX());
+        assertEquals(20, pos.getY());
+    }
     @Test
     void testProcessKeyRight() {
         Space space = new Space(10, 10);
@@ -69,4 +88,54 @@ class PositionTest {
         assertEquals(1, newPosition.getX()); // X stays at the boundary
         assertEquals(5, newPosition.getY());
     }
+    @Test
+    public void testSpaceshipBoundaryConstraints() {
+        Space space = new Space(20, 20);
+        Spaceship spaceship = space.getSpaceship();
+
+        // Move spaceship to the left boundary
+        spaceship.setPosition(new Position(0, 10));
+        space.moveSpaceship(spaceship.moveLeft());
+        assertEquals(0, spaceship.getPosition().getX()); // Should stay at boundary
+
+        // Move spaceship to the right boundary
+        spaceship.setPosition(new Position(19, 10));
+        space.moveSpaceship(spaceship.moveRight());
+        assertEquals(19, spaceship.getPosition().getX()); // Should stay at boundary
+    }
+    @Test
+    public void testGameplaySequence() {
+        Space space = new Space(20, 20);
+        Spaceship spaceship = space.getSpaceship();
+
+        // Step 1: Move spaceship
+        Position initialPosition = spaceship.getPosition();
+        space.moveSpaceship(spaceship.moveRight());
+        assertEquals(initialPosition.getX() + 1, spaceship.getPosition().getX());
+
+        // Step 2: Fire a bullet
+        space.fireBullet();
+        assertEquals(1, space.getBullets().size());
+
+        // Step 3: Move bullet and check position
+        Bullets bullet = space.getBullets().get(0);
+        Position initialBulletPosition = bullet.getPosition();
+        space.moveBullets();
+        assertEquals(initialBulletPosition.getY() - 1, bullet.getPosition().getY());
+
+        // Step 4: Simulate bullet hitting an asteroid
+        Asteroids asteroid = new Asteroids(bullet.getPosition().getX(), bullet.getPosition().getY());
+        space.addAsteroids(asteroid);
+        int initialScore = space.getScore().getScore();
+        space.verifyBulletCollisions();
+        assertEquals(initialScore + 10, space.getScore().getScore());
+        assertTrue(space.getAsteroids().isEmpty());
+    }
+
+
 }
+
+
+
+
+

@@ -31,4 +31,42 @@ public class AsteroidsTest {
                     "The Y position of the asteroid should increase by 1.");
         }
     }
+    @Test
+    public void testAsteroidSpawning() {
+        Space space = new Space(20, 20);
+
+        // Initial asteroid count
+        int initialAsteroids = space.getAsteroids().size();
+
+        // Simulate frames
+        for (int i = 0; i < 30; i++) { // Asteroid spawn interval is 30
+            space.spawnAsteroids();
+        }
+
+        // Check that new asteroids have been added
+        assertTrue(space.getAsteroids().size() > initialAsteroids);
+    }
+    @Test
+    public void testGameLoopMechanics() throws InterruptedException {
+        Space space = new Space(20, 20);
+
+        // Spawn an asteroid and fire a bullet
+        space.addAsteroids(new Asteroids(5, 5));
+        space.fireBullet();
+
+        // Simulate game loop: Move asteroids and bullets
+        space.moveAsteroids();
+        space.moveBullets();
+
+        // Verify positions
+        assertEquals(6, space.getAsteroids().get(0).getPosition().getY()); // Asteroid moves down
+        assertEquals(4, space.getBullets().get(0).getPosition().getY()); // Bullet moves up
+
+        // Simulate collision
+        space.verifyBulletCollisions();
+        assertTrue(space.getAsteroids().isEmpty());
+        assertTrue(space.getBullets().isEmpty());
+    }
+
+
 }

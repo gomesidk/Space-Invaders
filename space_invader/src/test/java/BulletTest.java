@@ -25,4 +25,90 @@ public class BulletTest {
         assertEquals(spaceshipPosition.getY() - 1, bullet.getPosition().getY(),
                 "The bullet's Y position should be one unit above the spaceship.");
     }
+    @Test
+    public void testNoBulletsLeft() {
+        Space space = new Space(20, 20);
+
+        // Ensure no bullets are in play
+        assertTrue(space.getBullets().isEmpty());
+
+        // Attempt to process bullet movement
+        space.moveBullets();
+        assertTrue(space.getBullets().isEmpty()); // Nothing should change
+    }
+
+    @Test
+    public void testMaximumAsteroids() {
+        Space space = new Space(20, 20);
+
+        // Simulate maximum asteroids on screen
+        for (int i = 0; i < 100; i++) {
+            space.addAsteroids(new Asteroids(i % 20, i / 20));
+        }
+
+        // Verify they were added and fit within bounds
+        assertEquals(100, space.getAsteroids().size());
+        for (Asteroids asteroid : space.getAsteroids()) {
+            assertTrue(asteroid.getPosition().getX() < 20);
+            assertTrue(asteroid.getPosition().getY() < 20);
+        }
+    }
+
+    @Test
+    public void testBoundaryCollisions() {
+        Space space = new Space(20, 20);
+
+        // Test spaceship boundary collision
+        space.getSpaceship().setPosition(new Position(0, 10));
+        space.moveSpaceship(space.getSpaceship().moveLeft());
+        assertEquals(0, space.getSpaceship().getPosition().getX()); // Shouldn't move left
+    }
+
+}public class SpaceTest {
+
+    @Test
+    public void testFireBullet() {
+        Space space = new Space(20, 20);
+        space.fireBullet();
+
+        assertEquals(1, space.getBullets().size());
+        Bullets bullet = space.getBullets().get(0);
+        assertEquals(space.getSpaceship().getPosition().getX(), bullet.getPosition().getX());
+        assertEquals(space.getSpaceship().getPosition().getY() - 1, bullet.getPosition().getY());
+    }
+
+    @Test
+    public void testAsteroidCollision() {
+        Space space = new Space(20, 20);
+        Asteroids asteroid = new Asteroids(5, 10);
+        space.addAsteroids(asteroid);
+
+        Spaceship spaceship = space.getSpaceship();
+        spaceship.setPosition(new Position(5, 10)); // Colliding position
+
+        assertTrue(space.checkCollision());
+    }
+    @Test
+    public void testStressConditions() {
+        Space space = new Space(50, 50);
+
+        // Add 100 bullets and 100 asteroids
+        for (int i = 0; i < 100; i++) {
+            space.addBullets(new Bullets(i % 50, 49 - i / 50));
+            space.addAsteroids(new Asteroids(i % 50, i / 50));
+        }
+
+        // Simulate a few game updates
+        for (int frame = 0; frame < 50; frame++) {
+            space.moveBullets();
+            space.moveAsteroids();
+            space.verifyBulletCollisions();
+        }
+
+        // Verify that bullets were removed after moving off-screen or collisions
+        assertTrue(space.getBullets().isEmpty());
+        assertTrue(space.getAsteroids().size() < 100); // Some asteroids should be removed
+    }
+
 }
+
