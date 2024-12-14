@@ -12,6 +12,7 @@ public class SpaceController extends GameController {
     private final SpaceshipController spaceshipController;
     private final AsteroidController asteroidController;
     private final BulletController bulletController;
+    private final PowerUpController powerupController;
 
 
     public SpaceController(Space space) {
@@ -19,6 +20,7 @@ public class SpaceController extends GameController {
         this.spaceshipController = new SpaceshipController(space);
         this.asteroidController = new AsteroidController(space);
         this.bulletController = new BulletController(space);
+        this.powerupController = new PowerUpController(space);
     }
 
     public void step(Game game, Gui.ACTION action, long time) throws IOException {
@@ -28,6 +30,7 @@ public class SpaceController extends GameController {
             spaceshipController.step(game, action, time);
             asteroidController.step(game, action, time);
             bulletController.step(game, action, time);
+            powerupController.step(game, action, time);
         }
     }
 }

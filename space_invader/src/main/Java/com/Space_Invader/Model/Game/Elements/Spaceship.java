@@ -14,6 +14,8 @@ public class Spaceship extends Element {
         this.lifes--;
     }
 
+    public void increaseLifes() { this.lifes++; }
+
     public int getLifes() {
         return lifes;
     }

@@ -72,6 +72,11 @@ public class LanternaGui implements Gui {
     }
 
     @Override
+    public void drawPowerUp(Position position) {
+        drawCharacter(position.getX(), position.getY(), 'P', "#FFD700");
+    }
+
+    @Override
     public void drawWall(Position position) {
         drawCharacter(position.getX(), position.getY(), '#', "#3333FF");
     }

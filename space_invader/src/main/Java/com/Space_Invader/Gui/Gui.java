@@ -15,6 +15,8 @@ public interface Gui {
 
     void drawBullet(Position position);
 
+    void drawPowerUp(Position position);
+
     void drawText(Position position, String text, String color);
 
     void clear();
