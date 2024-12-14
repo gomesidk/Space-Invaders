@@ -54,8 +54,8 @@ public class AsteroidController extends GameController {
         for (Asteroid asteroid : asteroids) {
             Position currentPos = asteroid.getPosition();
             asteroid.setPosition(new Position(currentPos.getX(), currentPos.getY() + 1));
+            if (asteroid.getPosition().equals(getModel().getSpaceship().getPosition())) getModel().getSpaceship().decreaseLifes();
         }
-
         asteroids.removeIf(asteroid -> asteroid.getPosition().getY() >= getModel().getHeight());
     }
 
