@@ -1,5 +1,7 @@
 import org.junit.jupiter.api.Test;
 
+import static org.mockito.Mockito.*;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class BulletTest {
@@ -64,6 +66,26 @@ public class BulletTest {
         assertEquals(0, space.getSpaceship().getPosition().getX()); // Shouldn't move left
     }
 
+    public class BulletsTest {
+
+        @Test
+        void testBulletsDraw() {
+            // Mock the TextGraphics object
+            TextGraphics graphics = mock(TextGraphics.class);
+
+            // Create a Bullets object at position (10, 20)
+            Bullets bullet = new Bullets(10, 20);
+
+            // Call the draw method
+            bullet.draw(graphics);
+
+            // Verify interactions with TextGraphics
+            verify(graphics).setForegroundColor(TextColor.Factory.fromString("#FFFF00"));
+            verify(graphics).putString(new TerminalPosition(10, 20), "|");
+        }
+    }
+
+
 }public class SpaceTest {
 
     @Test
@@ -109,6 +131,46 @@ public class BulletTest {
         assertTrue(space.getBullets().isEmpty());
         assertTrue(space.getAsteroids().size() < 100); // Some asteroids should be removed
     }
+    public class SpaceTest {
+
+        @Test
+        void testSpaceDraw() {
+            // Mock the TextGraphics object
+            TextGraphics graphics = mock(TextGraphics.class);
+
+            // Create a Space object
+            Space space = new Space(20, 15);
+
+            // Call the draw method
+            space.draw(graphics);
+
+            // Verify that the spaceship, walls, asteroids, and bullets were drawn
+            verify(graphics, atLeastOnce()).fillRectangle(any(), any(), eq(' '));
+            verify(graphics, atLeastOnce()).setBackgroundColor(any());
+            verify(graphics, atLeastOnce()).putString(any(TerminalPosition.class), anyString());
+        }
+    }
+
+
+    public class WallTest {
+
+        @Test
+        void testWallDraw() {
+            // Mock the TextGraphics object
+            TextGraphics graphics = mock(TextGraphics.class);
+
+            // Create a Wall object at position (0, 0)
+            Wall wall = new Wall(0, 0);
+
+            // Call the draw method
+            wall.draw(graphics);
+
+            // Verify interactions with TextGraphics
+            verify(graphics).setBackgroundColor(TextColor.Factory.fromString("#301934"));
+            verify(graphics).putString(new TerminalPosition(0, 0), " ");
+        }
+    }
+
 
 }
 

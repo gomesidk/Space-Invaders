@@ -2,6 +2,7 @@ import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
 
 
 class PositionTest {
@@ -131,6 +132,27 @@ class PositionTest {
         assertEquals(initialScore + 10, space.getScore().getScore());
         assertTrue(space.getAsteroids().isEmpty());
     }
+
+    public class SpaceshipTest {
+
+        @Test
+        void testSpaceshipDraw() {
+            // Mock the TextGraphics object
+            TextGraphics graphics = mock(TextGraphics.class);
+
+            // Create a Spaceship at position (5, 10)
+            Spaceship spaceship = new Spaceship(5, 10);
+
+            // Call the draw method
+            spaceship.draw(graphics);
+
+            // Verify interactions with TextGraphics
+            verify(graphics).setForegroundColor(TextColor.Factory.fromString("#FFFF33"));
+            verify(graphics).enableModifiers(SGR.BOLD);
+            verify(graphics).putString(new TerminalPosition(5, 10), "X");
+        }
+    }
+
 
 
 }

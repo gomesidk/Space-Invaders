@@ -67,6 +67,26 @@ public class AsteroidsTest {
         assertTrue(space.getAsteroids().isEmpty());
         assertTrue(space.getBullets().isEmpty());
     }
+    public class AsteroidsTestmock {
+
+        @Test
+        void testAsteroidsDraw() {
+            // Mock the TextGraphics object
+            TextGraphics graphics = mock(TextGraphics.class);
+
+            // Create an Asteroids object at position (7, 15)
+            Asteroids asteroid = new Asteroids(7, 15);
+
+            // Call the draw method
+            asteroid.draw(graphics);
+
+            // Verify interactions with TextGraphics
+            verify(graphics).setBackgroundColor(TextColor.Factory.fromString("#301934  "));
+            verify(graphics).setForegroundColor(TextColor.Factory.fromString("#FF3333"));
+            verify(graphics).putString(new TerminalPosition(7, 15), "M");
+        }
+    }
+
 
 
 }
