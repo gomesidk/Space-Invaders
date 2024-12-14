@@ -94,4 +94,10 @@ public class Space {
         asteroids.remove(asteroid);
     }
 
+    public void removeBullet(Bullet bullet) {
+        bullets.remove(bullet);
+    }
+
+
+
 }
