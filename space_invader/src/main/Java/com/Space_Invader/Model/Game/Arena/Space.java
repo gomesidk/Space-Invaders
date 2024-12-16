@@ -41,6 +41,10 @@ public class Space {
 
     public List<PowerUp> getPowerUps() {return powerUps; }
 
+    public void setPowerUps(List<PowerUp> powerUps) {
+        this.powerUps = powerUps;
+    }
+
     public void setSpaceship(Spaceship spaceship) {
         this.spaceship = spaceship;
     }

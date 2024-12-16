@@ -1,9 +1,6 @@
 package com.Space_Invader.Model.Game.Arena;
 
-import com.Space_Invader.Model.Game.Elements.Bullet;
-import com.Space_Invader.Model.Game.Elements.Spaceship;
-import com.Space_Invader.Model.Game.Elements.Asteroid;
-import com.Space_Invader.Model.Game.Elements.Wall;
+import com.Space_Invader.Model.Game.Elements.*;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
@@ -60,7 +57,6 @@ public class LoaderSpaceBuilder extends SpaceBuilder {
 
     @Override
     protected List<Asteroid> createAsteroids() {
-        // Start with an empty list; asteroids will be added dynamically
         return new ArrayList<>();
     }
 
@@ -73,6 +69,11 @@ public class LoaderSpaceBuilder extends SpaceBuilder {
     @Override
     protected Spaceship createSpaceship() {
         return new Spaceship(width / 2, height - 2);
+    }
+
+    @Override
+    protected List<PowerUp> createPowerUps() {
+        return new ArrayList<>();
     }
 
 

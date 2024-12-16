@@ -28,7 +28,7 @@ public class PowerUpController extends GameController {
         int x = random.nextInt(getModel().getWidth() - 1); // Random horizontal position
         int y = 0; // Power-ups will spawn at the top (y = 0)
 
-        powerUps.add(new PowerUp(new Position(x, y)));
+        powerUps.add(new PowerUp(x, y));
     }
 
     @Override
@@ -44,6 +44,8 @@ public class PowerUpController extends GameController {
             movePowerUps();
             this.lastMovement = time;
         }
+
+        handlePowerUpCollision();
     }
 
     // Method to move power-ups downwards, like asteroids
