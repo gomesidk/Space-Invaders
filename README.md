@@ -1,11 +1,10 @@
 # **Space Invaders**
 
 ## Description
-O jogo que o nosso grupo vai fazer chama-se "Space Invaders". Ele consiste no jogador controlar uma nave que se tem que esquivar dos asteróides em direção dela ou disparar contra eles. A nave apenas se vai mover horizontalmente, e os asteróides apenas se vão mexer verticalmente (de cima para baixo). A pontuação do jogo vai ser baseada no número de naves que o jogador destruir. Como features, o jogo vai ter uma leaderboard com as 3 melhores pontuações e o nome de cada jogador que as fez, power-ups, que vão cair em direção ao jogador, tal como os asteróides e as power-ups vão ter que colidir com o jogador para ele as conseguir ter. Como power-ups, o nosso grupo pensou em escudo (por um certo período de tempo, o jogador está imune das colisões dos asteróides), vida extra, duplos pontos e talvez o disparar mais rápido. Para além disso, caso tudo corra bem e o nosso grupo ainda tenha tempo, também pensámos em fazer certos checkpoints, em que a cada determinado número de tempo, aparecesse-se um "final boss", no qual seria uma nave inimiga capaz de disparar contra ti, e apenas um tiro não chegaria para a destruir. Também esperamos conseguir fazer 3 dificuldades diferentes, em que haveria mais asteróides, menos vidas por jogo, e as naves inimigas (o "final boss") seriam mais difíceis de destruir.
+O jogo que o nosso grupo vai fazer chama-se "Space Invaders". Este consiste no jogador controlar uma nave que se tem que esquivar dos asteróides que se movem na sua direção ou disparar contra eles. A nave apenas se vai mover horizontalmente, e os asteróides verticalmente (de cima para baixo). A pontuação do jogo vai ser baseada no número de naves que o jogador destruir. Como features, o jogo vai ter uma leaderboard com as 3 melhores pontuações e o nome de cada jogador que as fez, irá ter também "power-ups", que vão cair em direção do jogador. Tal como os asteróides, os power-ups vão ter que colidir com o jogador para os coletar. Como power-ups, o nosso grupo pensou em um "escudo" (por um certo período de tempo, o jogador está imune das colisões dos asteróides), "vida extra", "duplos pontos" e talvez o "disparar mais rápido".
 
 ## Features
 #### Usamos clock para:
-    - definir checkpoints para possíveis "Bosses"
     - definir quando a velocidade e a quantidade de asteróides aumenta
 
 ### Power ups possiveis:
@@ -18,7 +17,6 @@ O jogo que o nosso grupo vai fazer chama-se "Space Invaders". Ele consiste no jo
 ### Diferentes niveis de dificuldade:
 #### Fácil:
     -3 Vidas
-    - cada minuto aparece um boss
     - asteróides começam ligeiramente mais lentos
     - asteróides aceleram mais tarde no jogo
     - multiplicador de pontos = 0.5
@@ -26,7 +24,6 @@ O jogo que o nosso grupo vai fazer chama-se "Space Invaders". Ele consiste no jo
      
 #### Intermedio:
     - 2 Vidas
-    - A cada 45 segundos aparece um boss
     - asteróides começam a uma velocidade "default"
     - asteróides aceleram no tempo "default"
     - multiplicador de pontos = x1
@@ -34,7 +31,6 @@ O jogo que o nosso grupo vai fazer chama-se "Space Invaders". Ele consiste no jo
         
 #### Difícil:
     - 1 Vida
-    - A cada 30 segundos aparece um boss
     - asteróides começam ligeiramente mais rápidos
     -asteróides aceleram mais cedo
     -multiplicador de pontos por tempo = x2
