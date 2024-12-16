@@ -10,13 +10,8 @@ import com.googlecode.lanterna.screen.Screen;
 import com.googlecode.lanterna.screen.TerminalScreen;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import com.googlecode.lanterna.terminal.Terminal;
-import com.googlecode.lanterna.terminal.swing.AWTTerminalFontConfiguration;
 
-import java.awt.*;
-import java.io.File;
 import java.io.IOException;
-import java.net.URISyntaxException;
-import java.net.URL;
 
 public class LanternaGui implements Gui {
     private final Screen screen;
@@ -69,6 +64,11 @@ public class LanternaGui implements Gui {
     @Override
     public void drawSpaceship(Position position) {
         drawCharacter(position.getX(), position.getY(), 'A', "#FFD700");
+    }
+
+    @Override
+    public void drawPowerUp(Position position) {
+        drawCharacter(position.getX(), position.getY(), 'P', "#FFD700");
     }
 
     @Override

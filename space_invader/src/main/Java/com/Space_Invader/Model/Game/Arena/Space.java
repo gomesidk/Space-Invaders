@@ -1,10 +1,7 @@
 package com.Space_Invader.Model.Game.Arena;
 
-import com.Space_Invader.Model.Game.Elements.Bullet;
+import com.Space_Invader.Model.Game.Elements.*;
 import com.Space_Invader.Model.Position;
-import com.Space_Invader.Model.Game.Elements.Spaceship;
-import com.Space_Invader.Model.Game.Elements.Asteroid;
-import com.Space_Invader.Model.Game.Elements.Wall;
 
 import java.util.List;
 
@@ -18,6 +15,8 @@ public class Space {
     private List<Asteroid> asteroids;
     private List<Bullet> bullets;
     private List<Wall> walls;
+    private List<PowerUp> powerUps;
+
 
     public Space(int width, int height, int score) {
         this.width = width;
@@ -38,6 +37,12 @@ public class Space {
 
     public Spaceship getSpaceship() {
         return spaceship;
+    }
+
+    public List<PowerUp> getPowerUps() {return powerUps; }
+
+    public void setPowerUps(List<PowerUp> powerUps) {
+        this.powerUps = powerUps;
     }
 
     public void setSpaceship(Spaceship spaceship) {
@@ -75,20 +80,13 @@ public class Space {
         return true;
     }
 
-    public boolean isAsteroid(Position position) {
-        for (Asteroid asteroid : asteroids)
-            if (asteroid.getPosition().equals(position))
-                return true;
-        return false;
+    public void addPowerUp(PowerUp powerUp) {
+        powerUps.add(powerUp);
     }
 
-    public boolean isBullet(Position position) {
-        for (Bullet bullet : bullets)
-            if (bullet.getPosition().equals(position))
-                return true;
-        return false;
+    public void removePowerUp(PowerUp powerUp) {
+        powerUps.remove(powerUp);
     }
-
 
     public void removeAsteroid(Asteroid asteroid) {
         asteroids.remove(asteroid);
