@@ -3,6 +3,7 @@ package com.Space_Invader.Controller.Game;
 import com.Space_Invader.Game;
 import com.Space_Invader.Gui.Gui;
 import com.Space_Invader.Model.Game.Arena.Space;
+import com.Space_Invader.Model.Game.Difficulty.Difficulty;
 import com.Space_Invader.Model.Menu.Menu;
 import com.Space_Invader.States.MenuState;
 
@@ -15,12 +16,12 @@ public class SpaceController extends GameController {
     private final PowerUpController powerupController;
 
 
-    public SpaceController(Space space) {
+    public SpaceController(Space space, Difficulty difficulty) {
         super(space);
         this.spaceshipController = new SpaceshipController(space);
-        this.asteroidController = new AsteroidController(space);
+        this.asteroidController = new AsteroidController(space, difficulty);
         this.bulletController = new BulletController(space);
-        this.powerupController = new PowerUpController(space);
+        this.powerupController = new PowerUpController(space, difficulty);
     }
 
     public void step(Game game, Gui.ACTION action, long time) throws IOException {

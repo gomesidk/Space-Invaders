@@ -2,6 +2,7 @@ package com.Space_Invader.Controller.Game;
 
 import com.Space_Invader.Game;
 import com.Space_Invader.Gui.Gui;
+import com.Space_Invader.Model.Game.Difficulty.Difficulty;
 import com.Space_Invader.Model.Position;
 import com.Space_Invader.Model.Game.Arena.Space;
 import com.Space_Invader.Model.Game.Elements.Asteroid;
@@ -14,10 +15,13 @@ public class AsteroidController extends GameController {
     private long lastMovement;
     private long lastSpawnTime;
 
-    public AsteroidController(Space space) {
+    public AsteroidController(Space space, Difficulty difficulty) {
         super(space);
-        this.lastMovement = 0;
-        this.lastSpawnTime = 0;
+        if (difficulty == null) {
+            throw new IllegalArgumentException("Difficulty cannot be null");
+        }
+        this.lastMovement = difficulty.getAsteroidSpeed();
+        this.lastSpawnTime = difficulty.getAsteroidSpawnRate();
     }
 
     public void spawnAsteroids() {

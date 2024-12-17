@@ -18,14 +18,24 @@ public class MenuController extends Controller<Menu> {
     public void step(Game game, Gui.ACTION action, long time) throws IOException {
         switch (action) {
             case UP:
-                getModel().previousEntry();
+                getModel().previousEntry(); // Navigate up in the menu
                 break;
             case DOWN:
-                getModel().nextEntry();
+                getModel().nextEntry(); // Navigate down in the menu
                 break;
             case SELECT:
-                if (getModel().isSelectedExit()) game.setState(null);
-                if (getModel().isSelectedStart()) game.setState(new GameState(new LoaderSpaceBuilder(30, 40).createSpace()));
+                if (getModel().isSelectedExit()) {
+                    game.setState(null); // Exit the game
+                } else if (getModel().isSelectedStart()) {
+                    String selectedDifficulty = getModel().getSelectedDifficulty();
+                    System.out.println("Starting game with difficulty: " + selectedDifficulty);
+                    game.setState(new GameState(new LoaderSpaceBuilder(30, 40).createSpace(), selectedDifficulty));
+                }
+                break;
+            case RIGHT:
+            case LEFT:
+                getModel().cycleDifficulty(); // Add this method in Menu to cycle through difficulties
+                break;
         }
     }
 }

@@ -5,9 +5,7 @@ import com.Space_Invader.Model.Menu.Menu;
 import com.Space_Invader.States.MenuState;
 import com.Space_Invader.States.State;
 
-import java.awt.*;
 import java.io.IOException;
-import java.net.URISyntaxException;
 
 public class Game {
     private final LanternaGui gui;

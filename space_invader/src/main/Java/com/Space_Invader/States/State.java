@@ -3,6 +3,7 @@ package com.Space_Invader.States;
 import com.Space_Invader.Game;
 import com.Space_Invader.Controller.Controller;
 import com.Space_Invader.Gui.Gui;
+import com.Space_Invader.Model.Game.Difficulty.Difficulty;
 import com.Space_Invader.Viewer.Viewer;
 
 import java.io.IOException;
@@ -17,6 +18,7 @@ public abstract class State<T> {
         this.viewer = getViewer();
         this.controller = getController();
     }
+
 
     protected abstract Viewer<T> getViewer();
 

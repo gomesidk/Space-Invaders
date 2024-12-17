@@ -3,6 +3,7 @@ package com.Space_Invader.Controller.Game;
 import com.Space_Invader.Game;
 import com.Space_Invader.Gui.Gui;
 import com.Space_Invader.Model.Game.Arena.Space;
+import com.Space_Invader.Model.Game.Difficulty.Difficulty;
 import com.Space_Invader.Model.Game.Elements.PowerUp;
 import com.Space_Invader.Model.Position;
 
@@ -14,10 +15,10 @@ public class PowerUpController extends GameController {
     private long lastMovement;
     private long lastSpawnTime;
 
-    public PowerUpController(Space space) {
+    public PowerUpController(Space space, Difficulty difficulty) {
         super(space);
         this.lastMovement = 0;
-        this.lastSpawnTime = 0;
+        this.lastSpawnTime = difficulty.getPowerUpSpawnRate();
     }
 
     // Method to spawn power-ups at random x positions at the top of the screen
