@@ -1,6 +1,11 @@
+package com.Space_Invader;
+
 import com.googlecode.lanterna.TerminalPosition;
 import com.googlecode.lanterna.TextColor;
+import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.gui2.*;
+import com.googlecode.lanterna.input.KeyStroke;
+import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.*;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 
@@ -52,7 +57,7 @@ public class Leaderboard {
             KeyStroke keyStroke = screen.readInput();
             if (keyStroke.getKeyType() == KeyType.Character && name.length() < 3) {
                 name.append(keyStroke.getCharacter());
-            } else if (keyStroke.getKeyType() == KeyType.Backspace && name.length() > 0) {
+            } else if (keyStroke.getKeyType() == KeyType.Backspace && !name.isEmpty()) {
                 name.deleteCharAt(name.length() - 1);
             } else if (keyStroke.getKeyType() == KeyType.Enter && name.length() == 3) {
                 finished = true;
