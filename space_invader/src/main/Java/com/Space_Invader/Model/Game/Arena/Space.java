@@ -1,5 +1,6 @@
 package com.Space_Invader.Model.Game.Arena;
 
+import com.Space_Invader.Model.Game.Difficulty.Difficulty;
 import com.Space_Invader.Model.Game.Elements.*;
 import com.Space_Invader.Model.Position;
 
@@ -8,7 +9,8 @@ import java.util.List;
 public class Space {
     private final int width;
     private final int height;
-    private int score;
+    private final Difficulty difficulty;
+
 
     private Spaceship spaceship;
 
@@ -18,13 +20,14 @@ public class Space {
     private List<PowerUp> powerUps;
 
 
-    public Space(int width, int height, int score) {
+    public Space(int width, int height, Difficulty difficulty) {
         this.width = width;
         this.height = height;
+        this.difficulty = difficulty;
     }
 
-    public int getScore() {
-        return score;
+    public Difficulty getDifficulty() {
+        return difficulty;
     }
 
     public int getWidth() {

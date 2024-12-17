@@ -8,8 +8,11 @@ public class HardDifficulty implements Difficulty {
 
     @Override
     public int getAsteroidSpeed() {
-        return 300; // Asteroids move every 300ms
+        return 100; // Asteroids move every 300ms
     }
+
+    @Override
+    public int numberAsteroids() { return 10; }
 
     @Override
     public int getPowerUpSpawnRate() {
@@ -20,4 +23,35 @@ public class HardDifficulty implements Difficulty {
     public int getSpaceshipLifes() {
         return 1; // Start with 1 life
     }
+
+    @Override
+    public List<Asteroid> generateInitialAsteroids() {
+        List<Asteroid> asteroids = new ArrayList<>();
+        Random rand = new Random();
+
+        // Generate many asteroids for hard difficulty
+        for (int i = 0; i < 20; i++) {  // Many asteroids
+            int x = rand.nextInt(100);
+            int y = rand.nextInt(50);
+            asteroids.add(new Asteroid(x, y));
+        }
+
+        return asteroids;
+    }
+
+    @Override
+    public List<PowerUp> generateInitialPowerUps() {
+        List<PowerUp> powerUps = new ArrayList<>();
+        Random rand = new Random();
+
+        // Generate fewer power-ups for hard difficulty
+        for (int i = 0; i < 1; i++) {  // Fewer power-ups
+            int x = rand.nextInt(100);
+            int y = rand.nextInt(50);
+            powerUps.add(new PowerUp(x, y));
+        }
+
+        return powerUps;
+    }
+
 }

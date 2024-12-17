@@ -4,6 +4,9 @@ import com.Space_Invader.Game;
 import com.Space_Invader.Gui.Gui;
 import com.Space_Invader.Model.Game.Arena.Space;
 import com.Space_Invader.Model.Game.Difficulty.Difficulty;
+import com.Space_Invader.Model.Game.Difficulty.EasyDifficulty;
+import com.Space_Invader.Model.Game.Difficulty.HardDifficulty;
+import com.Space_Invader.Model.Game.Difficulty.MediumDifficulty;
 import com.Space_Invader.Model.Game.Elements.PowerUp;
 import com.Space_Invader.Model.Position;
 

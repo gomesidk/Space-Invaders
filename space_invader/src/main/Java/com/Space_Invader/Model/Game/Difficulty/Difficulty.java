@@ -5,5 +5,8 @@ public interface Difficulty {
     int getAsteroidSpeed(); // Time in milliseconds for each step
     int getPowerUpSpawnRate(); // Time in milliseconds
     int getSpaceshipLifes(); // Initial number of spaceship lives
+    int numberAsteroids();
+    public abstract List<Asteroid> generateInitialAsteroids();
+    public abstract List<PowerUp> generateInitialPowerUps();
 }
 

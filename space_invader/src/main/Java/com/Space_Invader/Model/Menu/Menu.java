@@ -23,7 +23,6 @@ public class Menu {
         if (currentEntry == 1) { // Only allow cycling when the "Difficulty" entry is selected
             selectedDifficulty = (selectedDifficulty + 1) % 3; // Cycle between 0, 1, and 2
             entries.set(1, "Difficulty: " + getSelectedDifficulty()); // Update the difficulty text
-            System.out.println("Cycling Difficulty: " + getSelectedDifficulty());
         }
     }
 
@@ -37,6 +36,10 @@ public class Menu {
         currentEntry--;
         if (currentEntry < 0)
             currentEntry = this.entries.size() - 1;
+    }
+
+    public int getintSelectedDifficulty() {
+        return selectedDifficulty; // This will return the integer value (0, 1, or 2)
     }
 
     public String getEntry(int i) {

@@ -4,6 +4,7 @@ import com.Space_Invader.Game;
 import com.Space_Invader.Gui.Gui;
 import com.Space_Invader.Model.Game.Arena.Space;
 import com.Space_Invader.Model.Game.Difficulty.Difficulty;
+import com.Space_Invader.Model.Game.Difficulty.*;
 import com.Space_Invader.Model.Menu.Menu;
 import com.Space_Invader.States.MenuState;
 
@@ -15,12 +16,17 @@ public class SpaceController extends GameController {
     private final BulletController bulletController;
     private final PowerUpController powerupController;
 
-
     public SpaceController(Space space, Difficulty difficulty) {
         super(space);
+        System.out.println("Received difficulty in SpaceController: " + difficulty); // Debug log
+
+        // Use the passed 'difficulty' directly, no need to remap it again
+        System.out.println("SpaceController initialized with Difficulty: " + difficulty); // Debug log
+
+        // Initialize sub-controllers with the chosen difficulty
         this.spaceshipController = new SpaceshipController(space);
         this.asteroidController = new AsteroidController(space, difficulty);
-        this.bulletController = new BulletController(space);
+        this.bulletController = new BulletController(space, difficulty);
         this.powerupController = new PowerUpController(space, difficulty);
     }
 

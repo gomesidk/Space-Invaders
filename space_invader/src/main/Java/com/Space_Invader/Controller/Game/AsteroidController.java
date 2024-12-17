@@ -3,6 +3,9 @@ package com.Space_Invader.Controller.Game;
 import com.Space_Invader.Game;
 import com.Space_Invader.Gui.Gui;
 import com.Space_Invader.Model.Game.Difficulty.Difficulty;
+import com.Space_Invader.Model.Game.Difficulty.EasyDifficulty;
+import com.Space_Invader.Model.Game.Difficulty.HardDifficulty;
+import com.Space_Invader.Model.Game.Difficulty.MediumDifficulty;
 import com.Space_Invader.Model.Position;
 import com.Space_Invader.Model.Game.Arena.Space;
 import com.Space_Invader.Model.Game.Elements.Asteroid;
@@ -14,6 +17,7 @@ import java.util.Random;
 public class AsteroidController extends GameController {
     private long lastMovement;
     private long lastSpawnTime;
+    private final int numberasteroids;
 
     public AsteroidController(Space space, Difficulty difficulty) {
         super(space);
@@ -22,13 +26,14 @@ public class AsteroidController extends GameController {
         }
         this.lastMovement = difficulty.getAsteroidSpeed();
         this.lastSpawnTime = difficulty.getAsteroidSpawnRate();
+        this.numberasteroids = difficulty.numberAsteroids();
     }
 
     public void spawnAsteroids() {
         Random random = new Random();
         List<Asteroid> asteroids = getModel().getAsteroids();
 
-        int numberOfAsteroidsToSpawn = 5; // Spawn 5 asteroids at a time
+        int numberOfAsteroidsToSpawn = numberasteroids; // Spawn 5 asteroids at a time
         for (int i = 0; i < numberOfAsteroidsToSpawn; i++) {
             int x = random.nextInt(getModel().getWidth() - 1); // Random horizontal position
             int y = 0; // Top of the map (y = 0)

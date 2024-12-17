@@ -1,5 +1,6 @@
 package com.Space_Invader.Model.Game.Arena;
 
+import com.Space_Invader.Model.Game.Difficulty.Difficulty;
 import com.Space_Invader.Model.Game.Elements.*;
 
 import java.io.BufferedReader;
@@ -13,14 +14,11 @@ import java.util.Random;
 public class LoaderSpaceBuilder extends SpaceBuilder {
     private final int width;
     private final int height;
-    private final int score;
-    private final Random random;
 
-    public LoaderSpaceBuilder(int width, int height) {
+    public LoaderSpaceBuilder(int width, int height, Difficulty difficulty) {
+        super(difficulty);
         this.width = width;
         this.height = height;
-        this.random = new Random();
-        this.score = 0;
     }
 
 
@@ -34,9 +32,6 @@ public class LoaderSpaceBuilder extends SpaceBuilder {
     protected int getHeight() {
         return height;
     }
-
-    @Override
-    protected int getScore() { return score; }
 
     @Override
     protected List<Wall> createWalls() {
@@ -57,7 +52,8 @@ public class LoaderSpaceBuilder extends SpaceBuilder {
 
     @Override
     protected List<Asteroid> createAsteroids() {
-        return new ArrayList<>();
+        Difficulty difficulty = getDifficulty();
+        return difficulty.generateInitialAsteroids();
     }
 
 
@@ -73,11 +69,7 @@ public class LoaderSpaceBuilder extends SpaceBuilder {
 
     @Override
     protected List<PowerUp> createPowerUps() {
-        return new ArrayList<>();
+        return getDifficulty().generateInitialPowerUps(); // Example method in Difficulty
     }
 
-
-    public Random getRandom() {
-        return random;
-    }
 }

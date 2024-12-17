@@ -1,12 +1,19 @@
 package com.Space_Invader.Model.Game.Arena;
 
+import com.Space_Invader.Model.Game.Difficulty.Difficulty;
 import com.Space_Invader.Model.Game.Elements.*;
 
 import java.util.List;
 
 public abstract class SpaceBuilder {
+    private final Difficulty difficulty;
+
+    public SpaceBuilder(Difficulty difficulty) {
+        this.difficulty = difficulty;
+    }
+
     public Space createSpace() {
-        Space space = new Space(getWidth(), getHeight(), getScore());
+        Space space = new Space(getWidth(), getHeight(), getDifficulty());
 
         space.setSpaceship(createSpaceship());
         space.setAsteroids(createAsteroids());
@@ -21,9 +28,6 @@ public abstract class SpaceBuilder {
 
     protected abstract int getHeight();
 
-    protected abstract int getScore();
-
-
     protected abstract List<Wall> createWalls();
 
     protected abstract List<Asteroid> createAsteroids();
@@ -33,5 +37,9 @@ public abstract class SpaceBuilder {
     protected abstract Spaceship createSpaceship();
 
     protected abstract List<PowerUp> createPowerUps();
+
+    protected Difficulty getDifficulty() {
+        return difficulty;
+    }
 
 }

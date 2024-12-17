@@ -27,9 +27,9 @@ public class MenuController extends Controller<Menu> {
                 if (getModel().isSelectedExit()) {
                     game.setState(null); // Exit the game
                 } else if (getModel().isSelectedStart()) {
-                    String selectedDifficulty = getModel().getSelectedDifficulty();
+                    int selectedDifficulty = getModel().getintSelectedDifficulty();
                     System.out.println("Starting game with difficulty: " + selectedDifficulty);
-                    game.setState(new GameState(new LoaderSpaceBuilder(30, 40).createSpace(), selectedDifficulty));
+                    game.setState(new GameState(30, 40, selectedDifficulty));
                 }
                 break;
             case RIGHT:

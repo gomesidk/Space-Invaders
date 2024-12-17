@@ -2,6 +2,7 @@ package com.Space_Invader.Controller.Game;
 
 import com.Space_Invader.Game;
 import com.Space_Invader.Gui.Gui;
+import com.Space_Invader.Model.Game.Difficulty.Difficulty;
 import com.Space_Invader.Model.Position;
 import com.Space_Invader.Model.Game.Arena.Space;
 import com.Space_Invader.Model.Game.Elements.Bullet;
@@ -17,9 +18,9 @@ import java.util.Random;
 public class BulletController extends GameController {
     private long lastMovement;
 
-    public BulletController(Space space) {
+    public BulletController(Space space, Difficulty difficulty) {
         super(space);
-        this.lastMovement = 0;
+        this.lastMovement = difficulty.getAsteroidSpeed();
     }
 
     @Override
