@@ -7,6 +7,8 @@ import com.Space_Invader.Viewer.Viewer;
 import com.Space_Invader.Viewer.Game.GameViewer;
 
 public class GameState extends State<Space> {
+    private boolean isPaused = false;
+
     public GameState(Space space) {
         super(space);
     }
@@ -19,5 +21,13 @@ public class GameState extends State<Space> {
     @Override
     protected Controller<Space> getController() {
         return new SpaceController(getModel());
+    }
+
+    public void togglePause() {
+        this.isPaused = !this.isPaused;
+    }
+
+    public boolean isPaused() {
+        return isPaused;
     }
 }

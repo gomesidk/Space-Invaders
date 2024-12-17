@@ -4,7 +4,9 @@ import com.Space_Invader.Game;
 import com.Space_Invader.Gui.Gui;
 import com.Space_Invader.Model.Game.Arena.Space;
 import com.Space_Invader.Model.Menu.Menu;
+import com.Space_Invader.States.GameState;
 import com.Space_Invader.States.MenuState;
+import com.Space_Invader.States.PauseState;
 
 import java.io.IOException;
 
@@ -26,6 +28,10 @@ public class SpaceController extends GameController {
     public void step(Game game, Gui.ACTION action, long time) throws IOException {
         if (action == Gui.ACTION.QUIT || getModel().getSpaceship().getLifes() == 0)
             game.setState(new MenuState(new Menu()));
+        else if (action == Gui.ACTION.PAUSE) {
+            // Switch to pause state
+            game.setState(new PauseState((GameState) game.getState()));
+        }
         else {
             spaceshipController.step(game, action, time);
             asteroidController.step(game, action, time);
