@@ -63,6 +63,11 @@ public class LoaderSpaceBuilder extends SpaceBuilder {
     }
 
     @Override
+    protected List<EnemyBullet> createEnemyBullets() {
+        return new ArrayList<>();
+    }
+
+    @Override
     protected Spaceship createSpaceship() {
         return new Spaceship(width / 2, height - 2);
     }
@@ -74,6 +79,11 @@ public class LoaderSpaceBuilder extends SpaceBuilder {
 
     @Override
     protected List<PowerUp2> createPowerUp2() {
+        return new ArrayList<>();
+    }
+
+    @Override
+    protected List<FinalBoss> createFinalBoss() {
         return new ArrayList<>();
     }
 

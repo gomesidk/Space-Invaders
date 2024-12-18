@@ -77,6 +77,11 @@ public class LanternaGui implements Gui {
     }
 
     @Override
+    public void drawFinalBoss(Position position) {
+        drawCharacter(position.getX(), position.getY(), 'F', "#FFD700");
+    }
+
+    @Override
     public void drawWall(Position position) {
         drawCharacter(position.getX(), position.getY(), '#', "#3333FF");
     }
@@ -89,6 +94,11 @@ public class LanternaGui implements Gui {
     @Override
     public void drawBullet(Position position) {
         drawCharacter(position.getX(), position.getY(), '|', "#CC0000");
+    }
+
+    @Override
+    public void drawEnemyBullet(Position position) {
+        drawCharacter(position.getX(), position.getY(), '|', "#FFD700");
     }
 
     @Override

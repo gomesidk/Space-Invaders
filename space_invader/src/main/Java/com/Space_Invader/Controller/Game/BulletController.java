@@ -2,6 +2,7 @@ package com.Space_Invader.Controller.Game;
 
 import com.Space_Invader.Game;
 import com.Space_Invader.Gui.Gui;
+import com.Space_Invader.Model.Game.Elements.FinalBoss;
 import com.Space_Invader.Model.Position;
 import com.Space_Invader.Model.Game.Arena.Space;
 import com.Space_Invader.Model.Game.Elements.Bullet;

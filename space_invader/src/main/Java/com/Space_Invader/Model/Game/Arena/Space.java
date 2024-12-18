@@ -17,6 +17,8 @@ public class Space {
     private List<Wall> walls;
     private List<PowerUp> powerUps;
     private List<PowerUp2> powerUps2;
+    private List<FinalBoss> finalBosses;
+    private List<EnemyBullet> enemyBullets;
 
 
     public Space(int width, int height, int score) {
@@ -52,6 +54,12 @@ public class Space {
         this.powerUps2 = powerUp2;
     }
 
+    public List<FinalBoss> getFinalBosses() {return finalBosses; }
+
+    public void setFinalBosses(List<FinalBoss> finalBosses) {
+        this.finalBosses = finalBosses;
+    }
+
     public void setSpaceship(Spaceship spaceship) {
         this.spaceship = spaceship;
     }
@@ -72,6 +80,14 @@ public class Space {
         this.bullets = bullets;
     }
 
+    public List<EnemyBullet> getEnemyBullets() {
+        return enemyBullets;
+    }
+
+    public void setEnemyBullets(List<EnemyBullet> enemyBullets) {
+        this.enemyBullets = enemyBullets;
+    }
+
     public List<Wall> getWalls() {
         return walls;
     }
@@ -87,10 +103,6 @@ public class Space {
         return true;
     }
 
-    public void addPowerUp(PowerUp powerUp) {
-        powerUps.add(powerUp);
-    }
-
     public void removePowerUp(PowerUp powerUp) {
         powerUps.remove(powerUp);
     }
@@ -103,9 +115,11 @@ public class Space {
         asteroids.remove(asteroid);
     }
 
-    public void removeBullet(Bullet bullet) {
-        bullets.remove(bullet);
+    public void removeFinalBoss(FinalBoss finalBoss) {
+        finalBosses.remove(finalBoss);
     }
+
+
 
 
 

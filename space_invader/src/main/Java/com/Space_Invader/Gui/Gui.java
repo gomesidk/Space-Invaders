@@ -15,9 +15,13 @@ public interface Gui {
 
     void drawBullet(Position position);
 
+    void drawEnemyBullet(Position position);
+
     void drawPowerUp(Position position);
 
     void drawPowerUp2(Position position);
+
+    void drawFinalBoss(Position position);
 
     void drawText(Position position, String text, String color);
 

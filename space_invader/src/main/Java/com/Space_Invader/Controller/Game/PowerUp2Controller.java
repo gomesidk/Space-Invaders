@@ -34,38 +34,29 @@ public class PowerUp2Controller extends GameController {
 
     @Override
     public void step(Game game, Gui.ACTION action, long time) throws IOException {
-        // Spawn new power-ups every 50 seconds (50,000 milliseconds)
         if (time - lastSpawnTime >= 50_000) {
             spawnPowerUp2();
             lastSpawnTime = time;
         }
-
-        // Move existing power-ups every 500ms
         if (time - lastMovement > 500) {
             movePowerUp2();
             this.lastMovement = time;
         }
-
         handlePowerUp2Collision();
     }
 
-    // Method to move power-ups downwards, like asteroids
     public void movePowerUp2() {
         List<PowerUp2> powerUps2 = getModel().getPowerUp2();
         for (PowerUp2 powerUp2 : powerUps2) {
             Position currentPos = powerUp2.getPosition();
             powerUp2.setPosition(new Position(currentPos.getX(), currentPos.getY() + 1));
         }
-
-        // Remove power-ups if they fall off the screen (go below the map)
         powerUps2.removeIf(powerUp2 -> powerUp2.getPosition().getY() >= getModel().getHeight());
     }
 
     public void handlePowerUp2Collision() {
         List<PowerUp2> powerUps2 = getModel().getPowerUp2();
         Position spaceshipPos = getModel().getSpaceship().getPosition();
-
-        // Check for collision between the spaceship and power-ups
         for (PowerUp2 powerUp2 : powerUps2) {
             if (powerUp2.getPosition().equals(spaceshipPos)) {
                 getModel().getSpaceship().increaseScore();
