@@ -3,6 +3,7 @@ package com.Space_Invader.Controller.Game;
 import com.Space_Invader.Game;
 import com.Space_Invader.Gui.Gui;
 import com.Space_Invader.Model.Game.Arena.Space;
+import com.Space_Invader.Model.Leaderboard;
 import com.Space_Invader.Model.Menu.Menu;
 import com.Space_Invader.States.MenuState;
 
@@ -24,8 +25,15 @@ public class SpaceController extends GameController {
     }
 
     public void step(Game game, Gui.ACTION action, long time) throws IOException {
-        if (action == Gui.ACTION.QUIT || getModel().getSpaceship().getLifes() == 0)
+        if (action == Gui.ACTION.QUIT || getModel().getSpaceship().getLifes() == 0) {
+            int finalScore = getModel().getSpaceship().getScore();
+            // If finalScore is high enough, ask for the player's name
+            // For simplicity, let's just assume a default name for now, or create a "NameInputState"
+            String playerName = Game.getNextPlayerName();
+            Game.leaderboard.addScore(playerName, finalScore);
             game.setState(new MenuState(new Menu()));
+        }
+
         else {
             spaceshipController.step(game, action, time);
             asteroidController.step(game, action, time);

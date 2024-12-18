@@ -1,17 +1,25 @@
 package com.Space_Invader;
 
 import com.Space_Invader.Gui.LanternaGui;
+import com.Space_Invader.Model.Leaderboard;
 import com.Space_Invader.Model.Menu.Menu;
 import com.Space_Invader.States.MenuState;
 import com.Space_Invader.States.State;
 
-import java.awt.*;
 import java.io.IOException;
-import java.net.URISyntaxException;
+
 
 public class Game {
     private final LanternaGui gui;
     private State state;
+    public static final Leaderboard leaderboard = new Leaderboard(5);
+    private static int playerCount = 0;
+
+    public static String getNextPlayerName() {
+        playerCount++;
+        return "player" + playerCount;
+    }
+
 
     public Game() throws IOException {
         this.gui = new LanternaGui(60, 60);
@@ -31,6 +39,7 @@ public class Game {
         int frameTime = 1000 / FPS;
 
         while (this.state != null) {
+            System.out.println("Main loop, state is: " + state.getClass().getSimpleName());
             long startTime = System.currentTimeMillis();
 
             state.step(this, gui, startTime);
@@ -43,7 +52,7 @@ public class Game {
             } catch (InterruptedException e) {
             }
         }
-
+        System.out.println("Game ended because state is null");
         gui.close();
     }
 }

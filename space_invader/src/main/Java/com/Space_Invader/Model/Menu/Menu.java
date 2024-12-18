@@ -8,8 +8,9 @@ public class Menu {
     private int currentEntry = 0;
 
     public Menu() {
-        this.entries = Arrays.asList("Start", "Exit");
+        this.entries = Arrays.asList("Start Game", "Leaderboard", "Exit");
     }
+
 
     public void nextEntry() {
         currentEntry++;
@@ -32,8 +33,13 @@ public class Menu {
     }
 
     public boolean isSelectedExit() {
+        return isSelected(2);
+    }
+
+    public boolean isSelectedLeaderboard() {
         return isSelected(1);
     }
+
 
     public boolean isSelectedStart() {
         return isSelected(0);
