@@ -14,36 +14,12 @@ O jogo que o nosso grupo vai fazer chama-se "Space Invaders". Este consiste no j
     - Multiplicador de pontos 
     
 
-### Diferentes niveis de dificuldade:
-#### Fácil:
-    -3 Vidas
-    - asteróides começam ligeiramente mais lentos
-    - asteróides aceleram mais tarde no jogo
-    - multiplicador de pontos = 0.5
-    - power up de multiplicador de pontos duplica os pontos ganhos enquanto estiver ativo
-     
-#### Intermedio:
-    - 2 Vidas
-    - asteróides começam a uma velocidade "default"
-    - asteróides aceleram no tempo "default"
-    - multiplicador de pontos = x1
-    - power up de multiplicador de pontos = 1.5 * pontos ganhos enquanto o power up tiver ativo
-        
-#### Difícil:
-    - 1 Vida
-    - asteróides começam ligeiramente mais rápidos
-    -asteróides aceleram mais cedo
-    -multiplicador de pontos por tempo = x2
-    - Nenhum powerup pode ser adquirido
-
 
 ## Patterns used:
     - Features:
         - Clock : Observer Pattern -> Ao usar o "Observer Pattern" para criar um "clock" atribuimos uma independência a esta classe, isto é, facilita o acesso e as alterações às restantes entidades do jogo sem necessitar de alterar a lógica do "clock".
 
-        - Power-ups : Factory Method Pattern -> Ao usar o "Factory Method Pattern" beneficiamos da sua flexibilidade e da capacidade de desacoplamento, estas características ajudam a evitar ter de instanciar diretamente todas as classes específicas e facilita também a criação de novas classes a partir de uma classe base
-
-        - Níveis Dificuldade: Strategy Pattern -> Ao usar o "Strategy Pattern" beneficiamos da sua fléxivel e da sua capacidade de reutilização que permite aos seus objetos alterar o seu comportamento dinamicamente ao encapsular algoritmos alternativos permitindo ,posteriormente , uma escolha durante o processo de runtime 
+        - Power-ups : Factory Method Pattern -> Ao usar o "Factory Method Pattern" beneficiamos da sua flexibilidade e da capacidade de desacoplamento, estas características ajudam a evitar ter de instanciar diretamente todas as classes específicas e facilita também a criação de novas classes a partir de uma classe base 
 
     
 
