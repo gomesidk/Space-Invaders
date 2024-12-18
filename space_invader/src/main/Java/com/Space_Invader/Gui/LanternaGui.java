@@ -68,6 +68,11 @@ public class LanternaGui implements Gui {
 
     @Override
     public void drawPowerUp(Position position) {
+        drawCharacter(position.getX(), position.getY(), 'L', "#FFD700");
+    }
+
+    @Override
+    public void drawPowerUp2(Position position) {
         drawCharacter(position.getX(), position.getY(), 'P', "#FFD700");
     }
 

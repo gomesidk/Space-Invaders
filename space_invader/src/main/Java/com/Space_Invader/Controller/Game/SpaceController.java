@@ -14,6 +14,8 @@ public class SpaceController extends GameController {
     private final AsteroidController asteroidController;
     private final BulletController bulletController;
     private final PowerUpController powerupController;
+    private final PowerUp2Controller powerup2Controller;
+
 
 
     public SpaceController(Space space) {
@@ -22,13 +24,12 @@ public class SpaceController extends GameController {
         this.asteroidController = new AsteroidController(space);
         this.bulletController = new BulletController(space);
         this.powerupController = new PowerUpController(space);
+        this.powerup2Controller = new PowerUp2Controller(space);
     }
 
     public void step(Game game, Gui.ACTION action, long time) throws IOException {
         if (action == Gui.ACTION.QUIT || getModel().getSpaceship().getLifes() == 0) {
             int finalScore = getModel().getSpaceship().getScore();
-            // If finalScore is high enough, ask for the player's name
-            // For simplicity, let's just assume a default name for now, or create a "NameInputState"
             String playerName = Game.getNextPlayerName();
             Game.leaderboard.addScore(playerName, finalScore);
             game.setState(new MenuState(new Menu()));
@@ -39,6 +40,7 @@ public class SpaceController extends GameController {
             asteroidController.step(game, action, time);
             bulletController.step(game, action, time);
             powerupController.step(game, action, time);
+            powerup2Controller.step(game, action, time);
         }
     }
 }

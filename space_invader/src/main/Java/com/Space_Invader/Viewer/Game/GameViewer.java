@@ -20,6 +20,8 @@ public class GameViewer extends Viewer<Space> {
         drawElement(gui, getModel().getSpaceship(), new SpaceshipViewer());
         drawElements(gui, getModel().getBullets(), new BulletViewer());
         drawElements(gui, getModel().getPowerUps(), new PowerUpViewer());
+        drawElements(gui, getModel().getPowerUp2(), new PowerUp2Viewer());
+
 
         gui.drawText(new Position(0, 0), "Lives: " + getModel().getSpaceship().getLifes(), "#FFD700");
         gui.drawText(new Position(25, 0), "Score: " + getModel().getSpaceship().getScore(), "#FFD700");
