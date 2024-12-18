@@ -21,7 +21,7 @@ public class GameViewer extends Viewer<Space> {
         drawElements(gui, getModel().getBullets(), new BulletViewer());
         drawElements(gui, getModel().getPowerUps(), new PowerUpViewer());
         drawElements(gui, getModel().getPowerUp2(), new PowerUp2Viewer());
-        drawElements(gui, getModel().getFinalBoss(), new FinalBossViewer());
+        drawElements(gui, getModel().getFinalBosses(), new FinalBossViewer());
         drawElements(gui, getModel().getEnemyBullets(), new EnemyBulletsViewer());
 
 

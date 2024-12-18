@@ -13,11 +13,13 @@ import java.util.Random;
 public class FinalBossController extends GameController {
     private long lastMovement;
     private long lastSpawnTime;
+    private long lastshootingTime;
 
     public FinalBossController(Space space) {
         super(space);
         this.lastMovement = 0;
         this.lastSpawnTime = 0;
+        this.lastshootingTime = 0;
     }
 
     // Method to spawn power-ups at random x positions at the top of the screen
@@ -33,13 +35,19 @@ public class FinalBossController extends GameController {
 
     @Override
     public void step(Game game, Gui.ACTION action, long time) throws IOException {
-        if (time - lastSpawnTime >= 120_000) {
+        if (time - lastSpawnTime >= 120_000 && getModel().getFinalBosses().isEmpty()) {
             spawnFinalBoss();
             lastSpawnTime = time;
         }
         if (time - lastMovement > 500) {
             moveFinalBoss();
             this.lastMovement = time;
+        }
+        if (time - lastshootingTime > 10000) {
+            if (getModel().getFinalBosses().getFirst().getPosition().getY() >= getModel().getHeight() / 2) {
+                FinalBossShooting();
+                this.lastshootingTime = time;
+            }
         }
         handleFinalBossCollision();
     }
@@ -78,7 +86,7 @@ public class FinalBossController extends GameController {
         int numberOfBulletsToSpawn = 1;
         for (int i = 0; i < numberOfBulletsToSpawn; i++) {
             int x = getModel().getFinalBosses().getFirst().getPosition().getX();
-            int y = getModel().getFinalBosses().getFirst().getPosition().getY() - 1;
+            int y = getModel().getFinalBosses().getFirst().getPosition().getY() + 1;
             enemyBullets.add(new EnemyBullet(x, y));
         }
     }

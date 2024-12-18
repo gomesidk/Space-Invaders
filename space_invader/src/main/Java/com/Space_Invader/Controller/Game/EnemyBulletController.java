@@ -37,7 +37,7 @@ public class EnemyBulletController extends GameController {
 
         while (enemyBulletIterator.hasNext()) {
             EnemyBullet currentenemyBullet = enemyBulletIterator.next();
-            Position newPosition = currentenemyBullet.getPosition().getUp(); // Move bullet upward
+            Position newPosition = currentenemyBullet.getPosition().getDown(); // Move bullet upward
 
             boolean bulletRemoved = false;
 
@@ -56,7 +56,7 @@ public class EnemyBulletController extends GameController {
             }
 
             // Remove bullet if it moves out of bounds
-            if (currentenemyBullet.getPosition().getY() == 1) {
+            if (currentenemyBullet.getPosition().getY() == getModel().getHeight()) {
                 enemyBulletIterator.remove();
             }
         }
