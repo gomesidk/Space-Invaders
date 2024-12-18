@@ -26,3 +26,7 @@ test {
 application {
     mainClass.set("Game")
 }
+
+tasks.compileJava {
+    doNotTrackState("Due to OneDrive sync issues")
+}
