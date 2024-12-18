@@ -16,6 +16,7 @@ public class Space {
     private List<Bullet> bullets;
     private List<Wall> walls;
     private List<PowerUp> powerUps;
+    private List<PowerUp2> powerUps2;
 
 
     public Space(int width, int height, int score) {
@@ -43,6 +44,12 @@ public class Space {
 
     public void setPowerUps(List<PowerUp> powerUps) {
         this.powerUps = powerUps;
+    }
+
+    public List<PowerUp2> getPowerUp2() {return powerUps2; }
+
+    public void setPowerUp2(List<PowerUp2> powerUp2) {
+        this.powerUps2 = powerUp2;
     }
 
     public void setSpaceship(Spaceship spaceship) {
@@ -86,6 +93,10 @@ public class Space {
 
     public void removePowerUp(PowerUp powerUp) {
         powerUps.remove(powerUp);
+    }
+
+    public void removePowerUp2(PowerUp2 powerUp2) {
+        powerUps2.remove(powerUp2);
     }
 
     public void removeAsteroid(Asteroid asteroid) {

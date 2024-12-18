@@ -17,6 +17,8 @@ public interface Gui {
 
     void drawPowerUp(Position position);
 
+    void drawPowerUp2(Position position);
+
     void drawText(Position position, String text, String color);
 
     void clear();

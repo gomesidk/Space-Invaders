@@ -2,10 +2,6 @@ package com.Space_Invader.Model.Game.Arena;
 
 import com.Space_Invader.Model.Game.Elements.*;
 
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.IOException;
-import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -73,6 +69,11 @@ public class LoaderSpaceBuilder extends SpaceBuilder {
 
     @Override
     protected List<PowerUp> createPowerUps() {
+        return new ArrayList<>();
+    }
+
+    @Override
+    protected List<PowerUp2> createPowerUp2() {
         return new ArrayList<>();
     }
 

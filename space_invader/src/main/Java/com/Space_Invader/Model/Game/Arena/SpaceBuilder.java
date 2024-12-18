@@ -13,6 +13,7 @@ public abstract class SpaceBuilder {
         space.setBullets(createBullets());
         space.setWalls(createWalls());
         space.setPowerUps(createPowerUps());
+        space.setPowerUp2(createPowerUp2());
 
         return space;
     }
@@ -33,5 +34,8 @@ public abstract class SpaceBuilder {
     protected abstract Spaceship createSpaceship();
 
     protected abstract List<PowerUp> createPowerUps();
+
+    protected abstract List<PowerUp2> createPowerUp2();
+
 
 }
