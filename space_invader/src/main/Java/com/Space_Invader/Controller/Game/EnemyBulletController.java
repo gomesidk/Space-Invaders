@@ -56,7 +56,7 @@ public class EnemyBulletController extends GameController {
             }
 
             // Remove bullet if it moves out of bounds
-            if (currentenemyBullet.getPosition().getY() == getModel().getHeight()) {
+            if (currentenemyBullet.getPosition().getY() == getModel().getHeight() - 1) {
                 enemyBulletIterator.remove();
             }
         }

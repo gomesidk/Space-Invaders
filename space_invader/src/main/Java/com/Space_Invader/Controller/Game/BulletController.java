@@ -51,6 +51,23 @@ public class BulletController extends GameController {
                 }
             }
 
+            for (FinalBoss finalBoss : getModel().getFinalBosses()) {
+                if (finalBoss.getPosition().equals(newPosition)) {
+                    finalBoss.decreaseLifes();
+                    if (finalBoss.getLifes() == 0) {
+                        getModel().removeFinalBoss(finalBoss);
+                        getModel().getSpaceship().increaseScore();
+                        getModel().getSpaceship().increaseScore();
+                        getModel().getSpaceship().increaseScore();
+                        getModel().getSpaceship().increaseScore();
+                        getModel().getSpaceship().increaseScore();
+                    }
+                    bulletIterator.remove(); // Safely remove the bullet
+                    bulletRemoved = true;
+                    break; // Exit the loop once the collision is handled
+                }
+            }
+
             if (bulletRemoved) continue; // Skip further processing for this bullet if it was removed
 
             // Update bullet position if it didn't collide

@@ -27,7 +27,8 @@ public class FinalBossController extends GameController {
         Random random = new Random();
         List<FinalBoss> finalBosses = getModel().getFinalBosses();
 
-        int x = random.nextInt(getModel().getWidth() - 1); // Random horizontal position
+        int x = random.nextInt(getModel().getWidth() - 1);
+        if (x == 0) x = 1;
         int y = 0; // Power-ups will spawn at the top (y = 0)
 
         finalBosses.add(new FinalBoss(x, y));
@@ -35,9 +36,8 @@ public class FinalBossController extends GameController {
 
     @Override
     public void step(Game game, Gui.ACTION action, long time) throws IOException {
-        if (time - lastSpawnTime >= 120_000 && getModel().getFinalBosses().isEmpty()) {
+        if (getModel().getFinalBosses().isEmpty()) {
             spawnFinalBoss();
-            lastSpawnTime = time;
         }
         if (time - lastMovement > 500) {
             moveFinalBoss();

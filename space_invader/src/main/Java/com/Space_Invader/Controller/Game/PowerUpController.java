@@ -25,8 +25,9 @@ public class PowerUpController extends GameController {
         Random random = new Random();
         List<PowerUp> powerUps = getModel().getPowerUps();
 
-        int x = random.nextInt(getModel().getWidth() - 1); // Random horizontal position
-        int y = 0; // Power-ups will spawn at the top (y = 0)
+        int x = random.nextInt(getModel().getWidth() - 1);
+        if (x == 0) x = 1;
+        int y = 0;
 
         powerUps.add(new PowerUp(x, y));
     }
