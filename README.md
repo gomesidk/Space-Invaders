@@ -8,10 +8,10 @@ O jogo que o nosso grupo vai fazer chama-se "Space Invaders". Este consiste no j
 
 ### List of features
 
--Final Boss ('F'): Fica no meio da arena, dispara contra ti e tem 3 vidas. Apenas desaparece quando o destruíres. Quando o destruíres, recebes 500 pontos, e logo a seguir aparece outro final boss para o destruíres.
--Power ups ('P', 'L'): Para os conseguires, precisas de colidir com eles. O 'P' dá-te 200 pontos extra e o 'L' dá-te uma vida extra. 
--Leaderboard: Lista das cinco melhor pontuações e o nome dos jogadores que as conseguiram.
--Menu: Menu simples que te permite navegar entre o jogo e a leaderboard e saíres do jogo
+-Final Boss ('F')
+-Power ups ('P', 'L')
+-Leaderboard
+-Menu
 
 ### Mockups
 
@@ -23,7 +23,24 @@ O jogo que o nosso grupo vai fazer chama-se "Space Invaders". Este consiste no j
 
 ## Documentation
 
+### Problems
 
+We tried to implement difficulties into our game using the Factory design pattern. Unfortunetly, we had trouble making the difficulty selected in the menu translate to Game State (it was passed as "easy" difficulty, no matter the difficulty selected on the menu). Also, we tried to implement a pause menu with the state pattern we already had implemented. The problem here was resuming back to how the game was. When we were on pause, and we tried to go back to the game, the game would start all over again.
+
+### Features
+
+ - Menu:
+    - Simple menu that allows the player to navigate between the gameplay, the leaderboard and exit te game
+    - Design pattern used: State pattern ,MVC architecture
+ - Leaderboard:
+    - A leaderboard where you can see the top 5 score results and the name of the players that reached that score
+    - Design pattern used: State pattern, MVC architecture
+ - Power Ups:
+    - There are two power ups in this game: Extra-life ('L') and Extra-Points ('P'). The player need to collide with these power ups so he can have them
+    - Design pattern used: MVC architecture
+ - Final Boss:
+    - He stays around the middle of the arena and he shoots at you. He has 3 lifes, and he only goes away when you kill him. After you kill him, you receive 500 points, and another final boss is spawned.
+    - Design pattern used: MVC architecture
     
 
 
