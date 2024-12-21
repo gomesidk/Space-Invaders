@@ -12,6 +12,7 @@ O jogo que o nosso grupo vai fazer chama-se "Space Invaders". Este consiste no j
 -Power ups ('P', 'L'): Para os conseguires, precisas de colidir com eles. O 'P' dá-te 200 pontos extra e o 'L' dá-te uma vida extra. 
 -Leaderboard: Lista das cinco melhor pontuações e o nome dos jogadores que as conseguiram.
 -Menu: Menu simples que te permite navegar entre o jogo e a leaderboard e saíres do jogo
+-
 
 ### Mockups
 
@@ -19,7 +20,7 @@ O jogo que o nosso grupo vai fazer chama-se "Space Invaders". Este consiste no j
 
  ![Captura de ecrã 2024-12-21 172418](https://github.com/user-attachments/assets/8872e946-6889-4edc-a2ee-77ae9f51bb83)
 
-![Captura de ecrã 2024-12-21 172041](https://github.com/user-attachments/assets/c5cdf582-ad07-4497-b429-cce213592020)
+![Captura de ecrã 2024-12-21 175414](https://github.com/user-attachments/assets/70afba01-3f5a-4fec-b629-c69bf8159ef9)
 
 ## Documentation
 
