@@ -1,17 +1,29 @@
 # **Space Invaders**
 
 ## Description
-O jogo que o nosso grupo vai fazer chama-se "Space Invaders". Este consiste no jogador controlar uma nave que se tem que esquivar dos asteróides que se movem na sua direção ou disparar contra eles. A nave apenas se vai mover horizontalmente, e os asteróides verticalmente (de cima para baixo). A pontuação do jogo vai ser baseada no número de naves que o jogador destruir. Como features, o jogo vai ter uma leaderboard com as 3 melhores pontuações e o nome de cada jogador que as fez, irá ter também "power-ups", que vão cair em direção do jogador. Tal como os asteróides, os power-ups vão ter que colidir com o jogador para os coletar. Como power-ups, o nosso grupo pensou em um "escudo" (por um certo período de tempo, o jogador está imune das colisões dos asteróides), "vida extra", "duplos pontos" e talvez o "disparar mais rápido".
 
-## Features
-#### Usamos clock para:
-    - definir quando a velocidade e a quantidade de asteróides aumenta
+### General description
 
-### Power ups possiveis:
-    - Vida extra
-    - Tiros multiplos
-    - Escudo protetor, ativo por tempo 
-    - Multiplicador de pontos 
+O jogo que o nosso grupo vai fazer chama-se "Space Invaders". Este consiste no jogador controlar uma nave ('A') que se tem que esquivar dos asteróides ('M') que se movem na sua direção ou disparar contra eles. A nave apenas se move horizontalmente, enquanto que os asteróides se movem verticalmente. O jogador tem apenas cinco vidas e cada colisão com um asteróide resulta na perda de uma vida. A pontuação final baseia-se na quantidade de asteróides que o jogador destruiu.
+
+### List of features
+
+-Final Boss ('F'): Fica no meio da arena, dispara contra ti e tem 3 vidas. Apenas desaparece quando o destruíres. Quando o destruíres, recebes 500 pontos, e logo a seguir aparece outro final boss para o destruíres.
+-Power ups ('P', 'L'): Para os conseguires, precisas de colidir com eles. O 'P' dá-te 200 pontos extra e o 'L' dá-te uma vida extra. 
+-Leaderboard: Lista das cinco melhor pontuações e o nome dos jogadores que as conseguiram.
+-Menu: Menu simples que te permite navegar entre o jogo e a leaderboard e saíres do jogo
+
+### Mockups
+
+![Captura de ecrã 2024-12-21 172020](https://github.com/user-attachments/assets/c3bc3629-8be0-4b44-93f5-c0e2ee9e5220)
+
+ ![Captura de ecrã 2024-12-21 172418](https://github.com/user-attachments/assets/8872e946-6889-4edc-a2ee-77ae9f51bb83)
+
+![Captura de ecrã 2024-12-21 172041](https://github.com/user-attachments/assets/c5cdf582-ad07-4497-b429-cce213592020)
+
+## Documentation
+
+
     
 
 
@@ -35,5 +47,7 @@ O jogo que o nosso grupo vai fazer chama-se "Space Invaders". Este consiste no j
 ## UML
 
 [space_invader_UML.drawio.pdf](https://github.com/user-attachments/files/18005603/space_invader_UML.drawio.pdf)
+
+
 
 
