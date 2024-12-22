@@ -78,7 +78,7 @@ public class LanternaGui implements Gui {
 
     @Override
     public void drawFinalBoss(Position position) {
-        drawCharacter(position.getX(), position.getY(), 'F', "#FFD700");
+        drawCharacter(position.getX(), position.getY(), 'F', "#CC0000");
     }
 
     @Override
