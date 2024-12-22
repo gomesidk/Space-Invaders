@@ -57,11 +57,11 @@ O jogo que o nosso grupo vai fazer chama-se "Space Invaders". Este consiste no j
     - MVC architecture is responsible for how we organized our code. This pattern divides our game into three parts: Viewer, Model and Controller.
  
 
-## UML
-
-[space_invader_UML.drawio.pdf](https://github.com/user-attachments/files/18005603/space_invader_UML.drawio.pdf)
+### UML Class Diagram
 
 ![space_invader_UML drawio](https://github.com/user-attachments/assets/d76b0a1f-3458-4b9a-b5a4-98436b7a02b2)
+
+### UML Communication Diagram
 
 
 
