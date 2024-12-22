@@ -67,3 +67,4 @@ O jogo que o nosso grupo vai fazer chama-se "Space Invaders". Este consiste no j
 
 ![UML_communication2 drawio](https://github.com/user-attachments/assets/90b7b4d7-ef47-4ef9-8688-d155932db8c1)
 
+![UML_communication3 drawio](https://github.com/user-attachments/assets/2f174ea5-b587-49a6-a49a-b333916929a6)
