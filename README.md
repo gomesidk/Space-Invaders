@@ -63,5 +63,6 @@ O jogo que o nosso grupo vai fazer chama-se "Space Invaders". Este consiste no j
 
 ### UML Communication Diagram
 
+![UML_communication_1 drawio](https://github.com/user-attachments/assets/b7b53570-79b1-421f-ade4-3d1f5d49b2cd)
 
 
