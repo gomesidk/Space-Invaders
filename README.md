@@ -55,6 +55,14 @@ O jogo que o nosso grupo vai fazer chama-se "Space Invaders". Este consiste no j
     - State pattern localizes and partitions behavior for different states and makes state transitions explicit.
  - MVC Architecture
     - MVC architecture is responsible for how we organized our code. This pattern divides our game into three parts: Viewer, Model and Controller.
+
+### Smells found in the code 
+
+  - Duplicated code in "BulletControler" and "EnemyBulletController", this bad practice makes the code more likely to have bugs, reduces maintainability and makes testing more complex
+  
+  - Cases of "Magic numbers", for example in the class "Controller" there are hard-coded values this code smell makes the code harder to read, makes debugging harder and makes global adjustements 
+
+  - The classes "BulletController" and "EnemyBulletController" also have too many dependencies making the code hard to maintain and reuse and also making it more likely to have code duplication
  
 
 ### UML Class Diagram
