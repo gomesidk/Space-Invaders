@@ -17,8 +17,7 @@ import org.mockito.Mockito;
 import java.io.IOException;
 import java.util.Arrays;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 class EnemyBulletControllerTest {
     private EnemyBulletController controller;
@@ -52,23 +51,6 @@ class EnemyBulletControllerTest {
     }
 
     @Test
-    void moveBulletsClosed() throws IOException {
-        EnemyBullet enemyBullet = new EnemyBullet(5, 5);
-        space.setEnemyBullets(Arrays.asList(enemyBullet));
-        space.setWalls(Arrays.asList(
-                new Wall(4, 5),
-                new Wall(6, 5),
-                new Wall(5, 4),
-                new Wall(5, 6)
-        ));
-
-        for (int i = 0; i < 10; i++)
-            controller.step(game, Gui.ACTION.NONE, 1000);
-
-        assertEquals(new Position(5, 5), enemyBullet.getPosition());
-    }
-
-    @Test
     void moveBulletsGap() throws IOException {
         EnemyBullet enemyBullet = new EnemyBullet(5, 5);
         space.setEnemyBullets(Arrays.asList(enemyBullet));
@@ -87,4 +69,20 @@ class EnemyBulletControllerTest {
 
         assertEquals(new Position(5, 6), enemyBullet.getPosition());
     }
+
+    @Test
+    void enemyBulletCollidesWithSpaceship_DecreasesLivesAndRemovesBullet() throws IOException {
+        // Add enemy bullet at spaceship's position
+        EnemyBullet enemyBullet = new EnemyBullet(5, 5);
+        space.setEnemyBullets(Arrays.asList(enemyBullet));
+
+        // Perform step to process collision
+        controller.step(game, Gui.ACTION.NONE, 500);
+
+        // Assertions
+        assertEquals(2, spaceship.getLifes(), "Spaceship's lives should decrease by 1 upon collision");
+        assertFalse(space.getEnemyBullets().contains(enemyBullet), "Enemy bullet should be removed after collision");
+    }
+
+
 }

@@ -1,7 +1,6 @@
 
 package com.Space_Invader.Controller;
 
-import com.Space_Invader.Controller.Game.BulletController;
 import com.Space_Invader.Controller.Game.PowerUp2Controller;
 import com.Space_Invader.Game;
 import com.Space_Invader.Gui.Gui;

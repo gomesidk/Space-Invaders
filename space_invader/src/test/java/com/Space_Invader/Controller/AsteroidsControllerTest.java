@@ -16,8 +16,7 @@ import org.mockito.Mockito;
 import java.io.IOException;
 import java.util.Arrays;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 class AsteroidsControllerTest {
     private AsteroidController controller;
@@ -29,7 +28,7 @@ class AsteroidsControllerTest {
     void setUp() {
         space = new Space(10, 10, 0);
 
-        spaceship = new Spaceship(5, 5);
+        spaceship = new Spaceship(5, 5, 5);
         space.setSpaceship(spaceship);
 
         space.setWalls(Arrays.asList());
@@ -85,5 +84,16 @@ class AsteroidsControllerTest {
         }
 
         assertEquals(new Position(5, 6), asteroid.getPosition());
+    }
+
+    @Test
+    void asteroidCollisionWithSpaceship() throws IOException {
+        Asteroid asteroid = new Asteroid(spaceship.getPosition().getX(), spaceship.getPosition().getY());
+        space.setAsteroids(Arrays.asList(asteroid));
+
+        controller.moveAsteroids();
+
+        assertEquals(4, spaceship.getLifes(), "Spaceship's lives should decrease by 1 upon collision");
+        assertTrue(space.getAsteroids().contains(asteroid), "Asteroid should remain after collision");
     }
 }

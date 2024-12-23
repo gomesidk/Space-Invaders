@@ -10,6 +10,12 @@ public class Spaceship extends Element {
         this.score = 0;
     }
 
+    public Spaceship(int x, int y, int lifes) {               //used for testing
+        super(x, y);
+        this.lifes = lifes;
+        this.score = 0;
+    }
+
     public void decreaseLifes() {
         this.lifes--;
     }

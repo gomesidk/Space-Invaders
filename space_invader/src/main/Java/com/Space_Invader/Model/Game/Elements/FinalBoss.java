@@ -8,15 +8,17 @@ public class FinalBoss extends Element {
         this.lifes = 5;
     }
 
+    public FinalBoss(int x, int y, int lifes) {            //used for testing
+        super(x, y);
+        this.lifes = lifes;
+    }
+
     public void decreaseLifes() {
         this.lifes--;
     }
 
-    public void increaseLifes() { this.lifes++; }
-
     public int getLifes() {
         return lifes;
     }
-
 
 }
