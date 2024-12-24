@@ -4,7 +4,7 @@
 ## LDTS_<12><02> - Space Invaders
 
 ## Description
-Our group is developing a game titled Space Invaders. In this game, the player controls a spaceship, represented by the character 'A', which must avoid or destroy incoming asteroids, represented by the character 'M'. The spaceship can move horizontally, while the asteroids descend vertically. The player is given five lives, and each collision with an asteroid results in the loss of one life. The final score is determined by the number of asteroids the player successfully destroys. This game was developed by João Gomes(up202306716@up.pt), Afonso Araujo(upemail@up.pt) e Pedro Meireles(up202306104@up.pt)
+Our group is developing a game titled Space Invaders. In this game, the player controls a spaceship, represented by the character 'A', which must avoid or destroy incoming asteroids, represented by the character 'M'. The spaceship can move horizontally, while the asteroids descend vertically. The player is given five lives, and each collision with an asteroid results in the loss of one life. The final score is determined by the number of asteroids the player successfully destroys. This game was developed by João Gomes(up202306716@up.pt), Afonso Araujo(up202306547@up.pt) e Pedro Meireles(up202306104@up.pt)
 
 ### IMPLEMENTED FEATURES
 
