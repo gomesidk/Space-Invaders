@@ -92,29 +92,9 @@ We had 3 similar states (LeaderboardState, GameState, MenuState) and we wanted f
 
 
 
-### Features
 
- - Menu:
-    - Simple menu that allows the player to navigate between the gameplay, the leaderboard and exit te game
-    - Design pattern used: State pattern, MVC architecture
- - Leaderboard:
-    - A leaderboard where you can see the top 5 score results and the name of the players that reached that score
-    - Design pattern used: State pattern, MVC architecture
- - Power Ups:
-    - There are two power ups in this game: Extra-life ('L') and Extra-Points ('P'). The player need to collide with these power ups so he can have them
-    - Design pattern used: MVC architecture
- - Final Boss:
-    - He stays around the middle of the arena and he shoots at you. He has 3 lifes, and he only goes away when you kill him. After you kill him, you receive 500 points, and another final boss is spawned.
-    - Design pattern used: MVC architecture
 
-### Patterns used and consequences
 
- - Factory Method
-    - Factory method pattern eliminates the need to bind application-specific classes into our code. The code only needs to deal with the Product interface; therefore it can work with any user-defined ConcreteProduct classes.
- - State
-    - State pattern localizes and partitions behavior for different states and makes state transitions explicit.
- - MVC Architecture
-    - MVC architecture is responsible for how we organized our code. This pattern divides our game into three parts: Viewer, Model and Controller.
 
 
  ### UML Class Diagram
