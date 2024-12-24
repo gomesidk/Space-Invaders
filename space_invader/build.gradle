@@ -1,6 +1,7 @@
 plugins {
     id 'java'
     id 'application'
+    id 'info.solidsoft.pitest' version '1.15.0' // Example version
 }
 
 group = 'space_invader'
@@ -17,6 +18,7 @@ dependencies {
             'lanterna', version: '3.1.1'
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.0'
     testImplementation 'org.mockito:mockito-core:4.11.0'
+    testImplementation 'net.jqwik:jqwik:1.7.0' // Check for the latest version
 }
 
 test {
@@ -35,4 +37,9 @@ application {
     mainClass.set("Game")
 }
 
+pitest {
+    junit5PluginVersion = '1.2.1'
+    targetClasses = ['com.Space_Invader.*'] // Specify the classes you want to mutate
+    targetTests = ['com.Space_Invader.*'] // Specify the test classes
+}
 

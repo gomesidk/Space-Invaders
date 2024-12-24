@@ -11,7 +11,7 @@ import java.io.IOException;
 
 public class Game {
     private final LanternaGui gui;
-    private State state;
+    public State state;
     public static final Leaderboard leaderboard = new Leaderboard(5);
     private static int playerCount = 0;
 
