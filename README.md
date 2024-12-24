@@ -22,17 +22,52 @@ O jogo que o nosso grupo vai fazer chama-se "Space Invaders". Este consiste no j
 
 #### The game in general
 
-**Problem in context**
+**Problem in context:**
 We needed clarity, scalability, and ease of maintenance for our game
 
-**Implementation** 
+**Implementation:** 
 These classes can be found in the following files:
 [Model](space_invader/src/main/Java/com/Space_Invader/Model)
 [Viewer](space_invader/src/main/Java/com/Space_Invader/Viewer)
 [Controller](/space_invader/src/main/Java/com/Space_Invader/Controller)
 
-**Consequences**
+**Consequences:**
 MVC architecture is responsible for how we organized our code. This pattern divides our game into three parts: Viewer, Model and Controller.
+
+#### Switching from the menu to the leaderboard to the game
+
+**Problem in context:** 
+We needed a design pattern that would allign with game's need for managing multiple states cleanly and efficiently.
+
+**Implementation:**
+These classes can be found in the following files: [States](space_invader/src/main/Java/com/Space_Invader/States)
+
+**Consequences:**
+- Clarity: Each state is self-contained and has well-defined responsibilities.
+- Flexibility: Adding or modifying states is simple and low-risk.
+- Code Reuse: State-specific behavior can be reused in different parts of the game lifecycle.
+- Simplified Testing: Each state can be tested independently to ensure its behavior is correct.
+
+#### Making different states with a lot of similarities 
+
+**Problem in context:**
+We had 3 similar states (LeaderboardState, GameState, MenuState) and we wanted flexibility for costumizing each one of them. Besides that, we wanted to reuse code to save time
+
+**Implementation:**
+[State.java](space_invader/src/main/Java/com/Space_Invader/States/State.java)
+[Viewer.java](space_invader/src/main/Java/com/Space_Invader/Viewer/Viewer.java)
+[Position.java](space_invader/src/main/Java/com/Space_Invader/Model/Position.java)
+[Controller.java](space_invader/src/main/Java/com/Space_Invader/Controller)
+
+**Consequences:**
+
+- Improved Code Organization
+- Flexibility
+- Encapsulation of State-Specific Logic
+- Reusability
+- Consistency
+- Ease of Testing
+
 
 
 
