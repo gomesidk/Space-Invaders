@@ -37,7 +37,7 @@ class LanternaGuiTest {
     void drawAsteroid() {
         gui.drawAsteroid(new Position(1, 1));
 
-        Mockito.verify(tg, Mockito.times(1)).setForegroundColor(new TextColor.RGB(255, 215, 0));
+        Mockito.verify(tg, Mockito.times(1)).setForegroundColor(new TextColor.RGB(204, 0, 0));
         Mockito.verify(tg, Mockito.times(1)).putString(1, 2, "M");
     }
 
@@ -45,7 +45,7 @@ class LanternaGuiTest {
     void drawBullet() {
         gui.drawBullet(new Position(1, 1));
 
-        Mockito.verify(tg, Mockito.times(1)).setForegroundColor(new TextColor.RGB(255, 215, 0));
+        Mockito.verify(tg, Mockito.times(1)).setForegroundColor(new TextColor.RGB(204, 0, 0));
         Mockito.verify(tg, Mockito.times(1)).putString(1, 2, "|");
     }
 
@@ -70,14 +70,14 @@ class LanternaGuiTest {
         gui.drawSpaceship(new Position(1, 1));
 
         Mockito.verify(tg, Mockito.times(1)).setForegroundColor(new TextColor.RGB(255, 215, 0));
-        Mockito.verify(tg, Mockito.times(1)).putString(1, 2, "P");
+        Mockito.verify(tg, Mockito.times(1)).putString(1, 2, "A");
     }
 
     @Test
     void drawFinalBoss() {
         gui.drawFinalBoss(new Position(1, 1));
 
-        Mockito.verify(tg, Mockito.times(1)).setForegroundColor(new TextColor.RGB(255, 215, 0));
+        Mockito.verify(tg, Mockito.times(1)).setForegroundColor(new TextColor.RGB(204, 0, 0));
         Mockito.verify(tg, Mockito.times(1)).putString(1, 2, "F");
     }
 

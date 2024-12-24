@@ -1,6 +1,7 @@
 plugins {
     id 'java'
     id 'application'
+    id 'info.solidsoft.pitest' version '1.15.0' // Example version
 }
 
 group = 'space_invader'
@@ -28,4 +29,9 @@ application {
     mainClass.set("Game")
 }
 
+pitest {
+    junit5PluginVersion = '1.2.1'
+    targetClasses = ['com.Space_Invader.*'] // Specify the classes you want to mutate
+    targetTests = ['com.Space_Invader.*'] // Specify the test classes
+}
 

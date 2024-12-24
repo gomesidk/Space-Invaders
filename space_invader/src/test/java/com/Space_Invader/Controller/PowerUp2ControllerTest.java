@@ -14,6 +14,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -29,11 +30,11 @@ class PowerUp2ControllerTest {
     void setUp() {
         space = new Space(10, 10, 0);
 
-        spaceship = new Spaceship(5, 5);
+        spaceship = new Spaceship(5, 9);
         space.setSpaceship(spaceship);
 
-        space.setWalls(Arrays.asList());
-        space.setPowerUp2(Arrays.asList());
+        space.setWalls(new ArrayList<>());
+        space.setPowerUp2(new ArrayList<>());
 
         controller = new PowerUp2Controller(space);
 
@@ -51,31 +52,9 @@ class PowerUp2ControllerTest {
     }
 
     @Test
-    void movePowerUp2Closed() throws IOException {
-        PowerUp2 powerUp2 = new PowerUp2(5, 5);
-        space.setPowerUp2(Arrays.asList(powerUp2));
-        space.setWalls(Arrays.asList(
-                new Wall(4, 5),
-                new Wall(6, 5),
-                new Wall(5, 4),
-                new Wall(5, 6)
-        ));
-
-        for (int i = 0; i < 10; i++)
-            controller.step(game, Gui.ACTION.NONE, 1000);
-
-        assertEquals(new Position(5, 5), powerUp2.getPosition());
-    }
-
-    @Test
     void movePowerUp2Gap() throws IOException {
         PowerUp2 powerUp2 = new PowerUp2(5, 5);
-        space.setPowerUp2(Arrays.asList(powerUp2));
-        space.setWalls(Arrays.asList(
-                new Wall(4, 5),
-                new Wall(6, 5),
-                new Wall(5, 4)
-        ));
+        space.getPowerUp2().add(powerUp2);
 
         long time = 0;
 

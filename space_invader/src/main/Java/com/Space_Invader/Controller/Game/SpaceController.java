@@ -30,6 +30,24 @@ public class SpaceController extends GameController {
         this.powerup2Controller = new PowerUp2Controller(space);
         this.finalBossController = new FinalBossController(space);
     }
+//used for testing
+    public SpaceController(Space space,
+                           SpaceshipController spaceshipController,
+                           AsteroidController asteroidController,
+                           BulletController bulletController,
+                           EnemyBulletController enemyBulletController,
+                           PowerUpController powerupController,
+                           PowerUp2Controller powerup2Controller,
+                           FinalBossController finalBossController) {
+        super(space);
+        this.spaceshipController = spaceshipController;
+        this.asteroidController = asteroidController;
+        this.bulletController = bulletController;
+        this.enemyBulletController = enemyBulletController;
+        this.powerupController = powerupController;
+        this.powerup2Controller = powerup2Controller;
+        this.finalBossController = finalBossController;
+    }
 
     public void step(Game game, Gui.ACTION action, long time) throws IOException {
         if (action == Gui.ACTION.QUIT || getModel().getSpaceship().getLifes() == 0) {

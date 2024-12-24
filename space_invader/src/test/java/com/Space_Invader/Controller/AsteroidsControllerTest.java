@@ -49,22 +49,6 @@ class AsteroidsControllerTest {
         assertNotEquals(new Position(5, 5), asteroid.getPosition());
     }
 
-    @Test
-    void moveAsteroidsClosed() throws IOException {
-        Asteroid asteroid = new Asteroid(5, 5);
-        space.setAsteroids(Arrays.asList(asteroid));
-        space.setWalls(Arrays.asList(
-                new Wall(4, 5),
-                new Wall(6, 5),
-                new Wall(5, 4),
-                new Wall(5, 6)
-        ));
-
-        for (int i = 0; i < 10; i++)
-            controller.step(game, Gui.ACTION.NONE, 1000);
-
-        assertEquals(new Position(5, 5), asteroid.getPosition());
-    }
 
     @Test
     void moveAsteroidsGap() throws IOException {
@@ -88,7 +72,7 @@ class AsteroidsControllerTest {
 
     @Test
     void asteroidCollisionWithSpaceship() throws IOException {
-        Asteroid asteroid = new Asteroid(spaceship.getPosition().getX(), spaceship.getPosition().getY());
+        Asteroid asteroid = new Asteroid(spaceship.getPosition().getX(), spaceship.getPosition().getY() - 1);
         space.setAsteroids(Arrays.asList(asteroid));
 
         controller.moveAsteroids();

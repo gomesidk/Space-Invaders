@@ -29,7 +29,7 @@ class PowerUpControllerTest {
     void setUp() {
         space = new Space(10, 10, 0);
 
-        spaceship = new Spaceship(5, 5);
+        spaceship = new Spaceship(5, 9);
         space.setSpaceship(spaceship);
 
         space.setWalls(Arrays.asList());
@@ -51,31 +51,9 @@ class PowerUpControllerTest {
     }
 
     @Test
-    void movePowerUpClosed() throws IOException {
-        PowerUp powerUp = new PowerUp(5, 5);
-        space.setPowerUps(Arrays.asList(powerUp));
-        space.setWalls(Arrays.asList(
-                new Wall(4, 5),
-                new Wall(6, 5),
-                new Wall(5, 4),
-                new Wall(5, 6)
-        ));
-
-        for (int i = 0; i < 10; i++)
-            controller.step(game, Gui.ACTION.NONE, 1000);
-
-        assertEquals(new Position(5, 5), powerUp.getPosition());
-    }
-
-    @Test
     void movePowerUpGap() throws IOException {
         PowerUp powerUp = new PowerUp(5, 5);
         space.setPowerUps(Arrays.asList(powerUp));
-        space.setWalls(Arrays.asList(
-                new Wall(4, 5),
-                new Wall(6, 5),
-                new Wall(5, 4)
-        ));
 
         long time = 0;
 

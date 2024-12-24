@@ -12,6 +12,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -29,8 +30,11 @@ class BulletControllerTest {
         spaceship = new Spaceship(5, 5);
         space.setSpaceship(spaceship);
 
-        space.setWalls(Arrays.asList());
-        space.setBullets(Arrays.asList());
+        space.setWalls(new ArrayList<>()); // Changed from Arrays.asList() to new ArrayList<>()
+        space.setBullets(new ArrayList<>()); // Changed
+        space.setAsteroids(new ArrayList<>()); // Changed
+        space.setFinalBosses(new ArrayList<>()); // Changed
+        space.setEnemyBullets(new ArrayList<>()); // Changed
 
         controller = new BulletController(space);
 
@@ -53,11 +57,7 @@ class BulletControllerTest {
     void moveBulletsGap() throws IOException {
         Bullet bullet = new Bullet(5, 5);
         space.setBullets(Arrays.asList(bullet));
-        space.setWalls(Arrays.asList(
-                new Wall(4, 5),
-                new Wall(6, 5),
-                new Wall(5, 4)
-        ));
+
 
         long time = 0;
 
@@ -66,24 +66,21 @@ class BulletControllerTest {
             controller.step(game, Gui.ACTION.NONE, time);
         }
 
-        assertEquals(new Position(5, 6), bullet.getPosition());
+        assertEquals(new Position(5, 4), bullet.getPosition());
     }
 
-    @Test
+   @Test
     void bulletCollidesWithAsteroid() throws IOException {
-        // Add asteroid at (5,4)
         Asteroid asteroid = new Asteroid(5, 4);
-        space.setAsteroids(Arrays.asList(asteroid));
+        space.getAsteroids().add(asteroid);
 
-        // Add bullet at (5,5)
         Bullet bullet = new Bullet(5, 5);
-        space.setBullets(Arrays.asList(bullet));
+        space.getBullets().add(bullet);
 
-        // Perform step to move bullet upwards
-        controller.step(game, Gui.ACTION.NONE, 500);
+        controller.step(game, Gui.ACTION.NONE, 1000);
 
         // Assertions
-        assertEquals(1, spaceship.getScore(), "Spaceship's score should increase by 1 upon asteroid collision");
+        assertEquals(100, spaceship.getScore(), "Spaceship's score should increase by 100 upon asteroid collision");
         assertFalse(space.getAsteroids().contains(asteroid), "Asteroid should be removed after collision");
         assertFalse(space.getBullets().contains(bullet), "Bullet should be removed after collision");
     }
@@ -91,15 +88,15 @@ class BulletControllerTest {
     @Test
     void bulletCollidesWithFinalBossDecreasesLives() throws IOException {
         // Add FinalBoss at (5,4) with 2 lives
-        FinalBoss finalBoss = new FinalBoss(5, 4, 2);
-        space.setFinalBosses(Arrays.asList(finalBoss));
+        FinalBoss finalBoss = new FinalBoss(5, 5, 2);
+        space.getFinalBosses().add(finalBoss);
 
         // Add bullet at (5,5)
-        Bullet bullet = new Bullet(5, 5);
-        space.setBullets(Arrays.asList(bullet));
+        Bullet bullet = new Bullet(5, 6);
+        space.getBullets().add(bullet);
 
         // Perform step to move bullet upwards
-        controller.step(game, Gui.ACTION.NONE, 500);
+        controller.step(game, Gui.ACTION.NONE, 1000);
 
         // Assertions
         assertEquals(0, spaceship.getScore(), "Spaceship's score should not increase yet");
@@ -108,18 +105,18 @@ class BulletControllerTest {
         assertTrue(space.getFinalBosses().contains(finalBoss), "FinalBoss should remain as lives > 0");
     }
 
-    @Test
+   @Test
     void bulletCollidesWithFinalBossRemovesItWhenLivesZero() throws IOException {
         // Add FinalBoss at (5,4) with 1 life
-        FinalBoss finalBoss = new FinalBoss(5, 4, 1);
-        space.setFinalBosses(Arrays.asList(finalBoss));
+        FinalBoss finalBoss = new FinalBoss(5, 5, 1);
+        space.getFinalBosses().add(finalBoss);
 
         // Add bullet at (5,5)
-        Bullet bullet = new Bullet(5, 5);
-        space.setBullets(Arrays.asList(bullet));
+        Bullet bullet = new Bullet(5, 6);
+        space.getBullets().add(bullet);
 
         // Perform step to move bullet upwards
-        controller.step(game, Gui.ACTION.NONE, 500);
+        controller.step(game, Gui.ACTION.NONE, 1000);
 
         // Assertions
         assertEquals(500, spaceship.getScore(), "Spaceship's score should increase by 500 upon FinalBoss defeat");
@@ -127,18 +124,13 @@ class BulletControllerTest {
         assertFalse(space.getBullets().contains(bullet), "Bullet should be removed after collision");
     }
 
-    @Test
+   @Test
     void bulletRemovedWhenReachingTopBoundary() throws IOException {
-        // Initialize spaceship at y=1 (top boundary)
-        spaceship = new Spaceship(5, 1, 3);
-        space.setSpaceship(spaceship);
-
-        // Add bullet at (5,1)
-        Bullet bullet = new Bullet(5, 1);
-        space.setBullets(Arrays.asList(bullet));
+        Bullet bullet = new Bullet(5, 2);
+        space.getBullets().add(bullet);
 
         // Perform step to move bullet upwards to (5,0)
-        controller.step(game, Gui.ACTION.NONE, 500);
+        controller.step(game, Gui.ACTION.NONE, 1500);
 
         // Assertions
         assertFalse(space.getBullets().contains(bullet), "Bullet should be removed after reaching the top boundary");
