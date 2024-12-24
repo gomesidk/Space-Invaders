@@ -27,9 +27,9 @@ We needed clarity, scalability, and ease of maintenance for our game
 
 **Implementation** 
 These classes can be found in the following files:
-[Model] (space_invader/src/main/Java/com/Space_Invader/Model)
-[Viewer] (space_invader/src/main/Java/com/Space_Invader/Viewer)
-[Controller] (/space_invader/src/main/Java/com/Space_Invader/Controller)
+[Model](space_invader/src/main/Java/com/Space_Invader/Model)
+[Viewer](space_invader/src/main/Java/com/Space_Invader/Viewer)
+[Controller](/space_invader/src/main/Java/com/Space_Invader/Controller)
 
 **Consequences**
 MVC architecture is responsible for how we organized our code. This pattern divides our game into three parts: Viewer, Model and Controller.
