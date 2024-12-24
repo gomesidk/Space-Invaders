@@ -22,6 +22,14 @@ dependencies {
 test {
     useJUnitPlatform()
 }
+pitest {
+    targetClasses = ['com.Space_Invader.*']
+    targetTests = ['com.Space_Invader.*']
+    threads = 4
+    outputFormats = ['HTML']
+    mutators = ['DEFAULTS']
+    timestampedReports = false
+}
 
 application {
     mainClass.set("Game")
