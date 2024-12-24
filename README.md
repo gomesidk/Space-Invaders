@@ -159,5 +159,7 @@ We had 3 similar states (LeaderboardState, GameState, MenuState) and we wanted f
 ----
 
 -Pedro 25%
+
 -Afonso 25%
+
 -João 50%
