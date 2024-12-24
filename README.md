@@ -94,13 +94,12 @@ O jogo que o nosso grupo vai fazer chama-se "Space Invaders". Este consiste no j
 
 ### TESTING
 
-- ![Captura de ecrã 2024-12-24 091908](https://github.com/user-attachments/assets/d3427783-4fd1-4564-a87d-aff8bed64d33)
+![Captura de ecrã 2024-12-24 091908](https://github.com/user-attachments/assets/d3427783-4fd1-4564-a87d-aff8bed64d33)
 
-- [mutation testin report](Documentos/index.html)
+[mutation testin report](Documentos/index.html)
 
 
 
-falta isto
 
 
 ### Self Evaluation
