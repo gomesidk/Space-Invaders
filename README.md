@@ -15,7 +15,8 @@ O jogo que o nosso grupo vai fazer chama-se "Space Invaders". Este consiste no j
 
 ### PLANNED FEATURES
 
-> This section is similar to the previous one but should list the features that are not yet implemented. Instead of screenshots you should include GUI mock-ups for the planned features.
+- Difficulties
+- Pause Menu
 
 
 ### DESIGN
