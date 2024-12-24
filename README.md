@@ -1,17 +1,24 @@
 # **Space Invaders**
 
-## Description
 
-### General description
+## LDTS_<12><02> - Space Invaders
 
-O jogo que o nosso grupo vai fazer chama-se "Space Invaders". Este consiste no jogador controlar uma nave ('A') que se tem que esquivar dos asteróides ('M') que se movem na sua direção ou disparar contra eles. A nave apenas se move horizontalmente, enquanto que os asteróides se movem verticalmente. O jogador tem apenas cinco vidas e cada colisão com um asteróide resulta na perda de uma vida. A pontuação final baseia-se na quantidade de asteróides que o jogador destruiu.
+## Descricao
+O jogo que o nosso grupo vai fazer chama-se "Space Invaders". Este consiste no jogador controlar uma nave ('A') que se tem que esquivar dos asteróides ('M') que se movem na sua direção ou disparar contra eles. A nave apenas se move horizontalmente, enquanto que os asteróides se movem verticalmente. O jogador tem apenas cinco vidas e cada colisão com um asteróide resulta na perda de uma vida. A pontuação final baseia-se na quantidade de asteróides que o jogador destruiu. Este jogo foi desenvolvido por João Gomes(email), Afonso Araujo(email)
 
-### List of features
+### IMPLEMENTED FEATURES
 
 - Final Boss ('F')
 - Power ups ('P', 'L')
 - Leaderboard
 - Menu
+
+### PLANNED FEATURES
+
+> This section is similar to the previous one but should list the features that are not yet implemented. Instead of screenshots you should include GUI mock-ups for the planned features.
+
+
+### DESIGN
 
 ### Mockups
 
@@ -21,7 +28,7 @@ O jogo que o nosso grupo vai fazer chama-se "Space Invaders". Este consiste no j
 
 ![Captura de ecrã 2024-12-21 175414](https://github.com/user-attachments/assets/70afba01-3f5a-4fec-b629-c69bf8159ef9)
 
-## Documentation
+
 
 ### Problems
 - Difficulties
@@ -56,16 +63,8 @@ O jogo que o nosso grupo vai fazer chama-se "Space Invaders". Este consiste no j
  - MVC Architecture
     - MVC architecture is responsible for how we organized our code. This pattern divides our game into three parts: Viewer, Model and Controller.
 
-### Smells found in the code 
 
-  - Duplicated code in "BulletControler" and "EnemyBulletController", this bad practice makes the code more likely to have bugs, reduces maintainability and makes testing more complex
-  
-  - Cases of "Magic numbers", for example in the class "Controller" there are hard-coded values this code smell makes the code harder to read, makes debugging harder and makes global adjustements 
-
-  - The classes "BulletController" and "EnemyBulletController" also have too many dependencies making the code hard to maintain and reuse and also making it more likely to have code duplication
- 
-
-### UML Class Diagram
+ ### UML Class Diagram
 
 ![space_invader_UML drawio](https://github.com/user-attachments/assets/acf70344-d33f-4676-b177-42d1f21dc6a9)
 
@@ -82,3 +81,28 @@ O jogo que o nosso grupo vai fazer chama-se "Space Invaders". Este consiste no j
 #### LeaderboardState Communication
 
 ![UML_communication3 drawio](https://github.com/user-attachments/assets/2f174ea5-b587-49a6-a49a-b333916929a6)
+
+### Smells found in the code 
+
+  - Duplicated code in "BulletControler" and "EnemyBulletController", this bad practice makes the code more likely to have bugs, reduces maintainability and makes testing more complex
+  
+  - Cases of "Magic numbers", for example in the class "Controller" there are hard-coded values this code smell makes the code harder to read, makes debugging harder and makes global adjustements 
+
+  - The classes "BulletController" and "EnemyBulletController" also have too many dependencies making the code hard to maintain and reuse and also making it more likely to have code duplication
+
+
+
+### TESTING
+
+- Screenshot of coverage report.
+- Link to mutation testing report.
+
+falta isto
+
+
+### Self Evaluation
+----
+
+-Pedro %
+-Afonso %
+-João %
