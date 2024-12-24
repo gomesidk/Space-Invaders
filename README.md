@@ -3,20 +3,28 @@
 
 ## LDTS_<12><02> - Space Invaders
 
-## Descricao
-O jogo que o nosso grupo vai fazer chama-se "Space Invaders". Este consiste no jogador controlar uma nave ('A') que se tem que esquivar dos asteróides ('M') que se movem na sua direção ou disparar contra eles. A nave apenas se move horizontalmente, enquanto que os asteróides se movem verticalmente. O jogador tem apenas cinco vidas e cada colisão com um asteróide resulta na perda de uma vida. A pontuação final baseia-se na quantidade de asteróides que o jogador destruiu. Este jogo foi desenvolvido por João Gomes(email), Afonso Araujo(email)
+## Description
+Our group is developing a game titled Space Invaders. In this game, the player controls a spaceship, represented by the character 'A', which must avoid or destroy incoming asteroids, represented by the character 'M'. The spaceship can move horizontally, while the asteroids descend vertically. The player is given five lives, and each collision with an asteroid results in the loss of one life. The final score is determined by the number of asteroids the player successfully destroys. This game was developed by João Gomes(up202306716@up.pt), Afonso Araujo(upemail@up.pt) e Pedro Meireles(up202306104@up.pt)
 
 ### IMPLEMENTED FEATURES
 
 - Final Boss ('F')
+       - An hostile ship that fires in your direction that leaves the bullet on the bottom of the screen making it impossible to touch that part of the screen without losing 1 life
 - Power ups ('P', 'L')
+       - Special meteors that give you diferent powers, including an extra life and bonus points for your score
 - Leaderboard
+       - display that shows the players with the best scores in that session, organised by highest to lowest score
 - Menu
+       - Interactive menu with the options to play, exit and access the leaderboard
+       
 
 ### PLANNED FEATURES
 
 - Difficulties
+    - We were intended to have the choice in the main menu to do different difficulties wich would change the amount of points you would recieve for destroing meteors and final bosses, the avalability of powerups for players, the amount and the speed of each meteor
+  
 - Pause Menu
+     - we were supposed to introduce a pause menu
 
 ### Design
 
@@ -82,15 +90,6 @@ We had 3 similar states (LeaderboardState, GameState, MenuState) and we wanted f
 
 ![Captura de ecrã 2024-12-21 175414](https://github.com/user-attachments/assets/70afba01-3f5a-4fec-b629-c69bf8159ef9)
 
-
-
-### Problems
-- Difficulties
-   - We tried to have three different difficulties: easy, medium and hard. The problem was passing the value of the difficulty from the menu state to the game state
-   - Design pattern used: Factory method pattern
-- Pause Menu
-   - We tried to have a pause menu, but we had trouble resuming the game state the same way it was when the player paused the game
-   - Design pattern use: State pattern
 
 
 ### Features
@@ -159,6 +158,6 @@ We had 3 similar states (LeaderboardState, GameState, MenuState) and we wanted f
 ### Self Evaluation
 ----
 
--Pedro %
--Afonso %
--João %
+-Pedro 25%
+-Afonso 25%
+-João 50%
